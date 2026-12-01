@@ -5,3 +5,5 @@
 .omp/
 .grok/
 ref/
+
+skills-lock.json
