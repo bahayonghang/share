@@ -1,0 +1,17 @@
+set windows-shell := ["pwsh.exe", "-NoLogo", "-Command"]
+
+# 默认列出可用命令
+default:
+    @just --list
+
+# 构建整套幻灯片为可搜索矢量 PDF（默认输出到 exports/ai-research-workflow.pdf）
+build out="exports/ai-research-workflow.pdf":
+    python scripts/build_pdf.py pdf --out "{{out}}"
+
+# 重新生成概览页使用的 1600x900 缩略图（thumbs/*.jpg）
+thumbs:
+    python scripts/build_pdf.py thumbs
+
+# 启动本地静态 HTTP 服务用于浏览器演示
+serve port="8000":
+    python -m http.server {{port}}
