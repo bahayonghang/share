@@ -1,0 +1,208 @@
+/* Shared Design Tokens · AI-Native 科研工作流 Slides (Direction 1: Modern Engineering Bento) */
+:root {
+  --canvas: #FFFFFF;
+  --surface: #F2F6FC;
+  --surface-alt: #EAF1FB;
+  --border: #D7E2F2;
+  --border-strong: #B8CBE6;
+
+  --primary: #1A4FD6;
+  --primary-deep: #1339A3;
+  --primary-soft: #E8F0FE;
+
+  --navy: #0F172A;
+  --navy-card: #172136;
+
+  --teal: #0D9488;
+  --teal-deep: #0F766E;
+  --teal-soft: #CCFBF1;
+
+  --coral: #D9463E;
+  --coral-deep: #B91C1C;
+  --coral-soft: #FEE2E2;
+
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+
+  --ink: #0F172A;
+  --ink-muted: #334155;
+  --ink-subtle: #64748B;
+
+  --font-display: "Archivo", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Archivo", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans SC", monospace;
+
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  font-synthesis: none;
+  line-break: strict;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  padding: 44px 60px 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Shared Top Header Chrome for standard content slides */
+.slide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+}
+
+.head-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.head-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.head-badge.navy {
+  background: var(--navy);
+}
+
+.head-badge.teal {
+  background: var(--teal);
+}
+
+.head-title {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.head-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared semantic pills */
+.tag-blue {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-teal {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-coral {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--coral-soft);
+  color: var(--coral-deep);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-amber {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--amber-soft);
+  color: #B45309;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-navy {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 1920px !important;
+    height: 1080px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
