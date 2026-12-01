@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>28 · 越用越顺手，但四条底线不能碰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-height: 0;
+  }
+  .loop-card {
+    flex: 1;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 28px;
+    padding: 30px 32px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 0;
+  }
+  .lc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lc-title { font-size: 28px; font-weight: 900; color: var(--ink); }
+  .svg-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    height: 100%;
+    max-height: 490px;
+  }
+  .qa-card {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 28px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .qa-text {
+    font-size: 32px;
+    font-weight: 900;
+  }
+  .qa-sub {
+    font-size: 21px;
+    color: #DBEAFE;
+    margin-top: 6px;
+  }
+  .qa-pill {
+    padding: 16px 32px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .guard-col {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 28px;
+    padding: 36px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .gc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gc-title { font-size: 32px; font-weight: 900; }
+  .gc-tag {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(217, 70, 62, 0.25);
+    border: 1px solid rgba(252, 165, 165, 0.35);
+    color: #FCA5A5;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .guards {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .g-row {
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 5px solid #F87171;
+    border-radius: 16px;
+    padding: 20px 26px;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    gap: 18px;
+  }
+  .g-num {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 900;
+    color: #FCA5A5;
+  }
+  .g-h {
+    font-size: 26px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+  .g-p {
+    font-size: 24px;
+    line-height: 1.45;
+    color: #CBD5E1;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge navy">收尾</span>
+      <h1 class="head-title">越用越顺手，但四条底线不能碰</h1>
+    </div>
+  </header>
+
+  <div class="split">
+    <div class="left-col">
+      <section class="loop-card">
+        <div class="lc-head">
+          <h2 class="lc-title">踩过的坑写回本地仓库，下一篇直接复用</h2>
+          <span class="tag-teal">长期积累</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A4FD6"/>
+              </marker>
+            </defs>
+            <circle cx="410" cy="260" r="176" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="8 8"/>
+            <circle cx="410" cy="260" r="108" fill="#1A4FD6"/>
+            <text x="410" y="232" text-anchor="middle" fill="#BFDBFE" font-family="Archivo, Noto Sans SC, sans-serif" font-size="16" font-weight="700">本地仓库资产</text>
+            <text x="410" y="264" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, Noto Sans SC, sans-serif" font-size="21" font-weight="900">Obsidian · Spec</text>
+            <text x="410" y="294" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, Noto Sans SC, sans-serif" font-size="19" font-weight="800">Skills 持续更新</text>
+
+            <rect x="275" y="18" width="270" height="82" rx="18" fill="#FFFFFF" stroke="#1A4FD6" stroke-width="2.5"/>
+            <text x="410" y="53" text-anchor="middle" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="900">1. 读论文与做实验</text>
+            <text x="410" y="82" text-anchor="middle" fill="#475569" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="600">鲸吞素材 · Worktree 跑消融</text>
+
+            <rect x="562" y="219" width="242" height="82" rx="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+            <text x="683" y="254" text-anchor="middle" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="900">2. 发现坑并修好</text>
+            <text x="683" y="283" text-anchor="middle" fill="#475569" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="600">编译报错 · 指标与审稿问题</text>
+
+            <rect x="275" y="420" width="270" height="82" rx="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+            <text x="410" y="455" text-anchor="middle" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="900">3. 写回本地规则</text>
+            <text x="410" y="484" text-anchor="middle" fill="#475569" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="600">补进 Spec、Skill 和测试</text>
+
+            <rect x="16" y="219" width="242" height="82" rx="18" fill="#FFFFFF" stroke="#1A4FD6" stroke-width="2.5"/>
+            <text x="137" y="254" text-anchor="middle" fill="#0F172A" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="900">4. 下一篇直接用</text>
+            <text x="137" y="283" text-anchor="middle" fill="#475569" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="600">换工具换模型规矩不丢</text>
+
+            <path d="M 562 66 Q 664 102 682 200" fill="none" stroke="#1A4FD6" stroke-width="3.2" marker-end="url(#arr)"/>
+            <path d="M 682 320 Q 664 418 562 454" fill="none" stroke="#1A4FD6" stroke-width="3.2" marker-end="url(#arr)"/>
+            <path d="M 258 454 Q 156 418 138 320" fill="none" stroke="#1A4FD6" stroke-width="3.2" marker-end="url(#arr)"/>
+            <path d="M 138 200 Q 156 102 258 66" fill="none" stroke="#1A4FD6" stroke-width="3.2" marker-end="url(#arr)"/>
+          </svg>
+        </div>
+      </section>
+
+      <footer class="qa-card">
+        <div>
+          <div class="qa-text">感谢聆听，欢迎交流</div>
+          <div class="qa-sub">工具和脚本都可以按自己的课题慢慢替换</div>
+        </div>
+        <div class="qa-pill">Q &amp; A</div>
+      </footer>
+    </div>
+
+    <aside class="guard-col">
+      <div class="gc-head">
+        <h2 class="gc-title">四条不能交给 AI 的底线</h2>
+        <span class="gc-tag">Human-in-the-Loop</span>
+      </div>
+
+      <div class="guards">
+        <div class="g-row">
+          <div class="g-num">01</div>
+          <div>
+            <div class="g-h">引用必须来自本地真源</div>
+            <p class="g-p">引用键一律从本地 Zotero .bib 导出并跑脚本核对，摘录原句逐条回核 PDF 页码。</p>
+          </div>
+        </div>
+
+        <div class="g-row">
+          <div class="g-num">02</div>
+          <div>
+            <div class="g-h">润色绝不改动实验数值</div>
+            <p class="g-p">表格里的数字、百分比和误差只能靠脚本重跑更新，写作 Skill 不得擅自修改。</p>
+          </div>
+        </div>
+
+        <div class="g-row">
+          <div class="g-num">03</div>
+          <div>
+            <div class="g-h">遵守期刊 AI 披露与保密</div>
+            <p class="g-p">正文和投稿信里的 AI 辅助说明保持一致，未脱敏工业或保密数据不上传公网。</p>
+          </div>
+        </div>
+
+        <div class="g-row">
+          <div class="g-num">04</div>
+          <div>
+            <div class="g-h">选问题与签字永远归人</div>
+            <p class="g-p">提什么科学问题、判断物理意义合不合理、最后为论文结论负责，只能自己把关。</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

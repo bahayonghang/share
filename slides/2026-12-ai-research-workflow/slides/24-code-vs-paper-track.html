@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>24 · 同一套规矩，同时管实验代码和论文源码</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .dual {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .track {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 28px;
+    padding: 36px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .track.dark {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .tk-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .tk-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .tk-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .tk-icon img { width: 32px; height: 32px; object-fit: contain; }
+  .tk-title { font-size: 32px; font-weight: 900; }
+  .tk-badge {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .track.dark .tk-badge {
+    background: rgba(94, 234, 212, 0.18);
+    color: #5EEAD4;
+  }
+  .tk-items {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .ti {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .track.dark .ti {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .ti-h {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .track.dark .ti-h { color: #93C5FD; }
+  .ti-p {
+    font-size: 24px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+  }
+  .track.dark .ti-p { color: #E2E8F0; }
+
+  .tk-cli {
+    padding: 16px 22px;
+    border-radius: 14px;
+    background: var(--navy);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: #5EEAD4;
+  }
+  .track.dark .tk-cli {
+    background: rgba(26, 79, 214, 0.34);
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    color: #93C5FD;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">04 论文仓库与 Harness</span>
+      <h1 class="head-title">同一套规矩，同时管实验代码和论文源码</h1>
+    </div>
+  </header>
+
+  <div class="dual">
+    <section class="track dark">
+      <div class="tk-head">
+        <div class="tk-left">
+          <div class="tk-icon"><img src="../assets/logos/python.svg" alt="Python"></div>
+          <h2 class="tk-title">实验代码与结果图</h2>
+        </div>
+        <span class="tk-badge">可复现</span>
+      </div>
+
+      <div class="tk-items">
+        <div class="ti">
+          <div class="ti-h">Worktree 并行跑消融</div>
+          <p class="ti-p">不同模型变体和超参各开分支跑，固定随机种子并自动保存结果。</p>
+        </div>
+        <div class="ti">
+          <div class="ti-h">脚本直出矢量结果图</div>
+          <p class="ti-p">Draw.io 画架构，折线、热力和箱线图用 Python 出矢量 PDF，审稿要改图几秒重跑。</p>
+        </div>
+        <div class="ti">
+          <div class="ti-h">先写测试查数据穿越</div>
+          <p class="ti-p">用 pytest 锁死滑窗边界和评价指标，出 NaN 先查根因再动手改。</p>
+        </div>
+      </div>
+
+      <div class="tk-cli">$ uv run pytest &amp;&amp; uv run python scripts/plot_ablation.py</div>
+    </section>
+
+    <section class="track">
+      <div class="tk-head">
+        <div class="tk-left">
+          <div class="tk-icon"><img src="../assets/logos/latex.svg" alt="LaTeX"></div>
+          <h2 class="tk-title">LaTeX 与 Typst 稿件</h2>
+        </div>
+        <span class="tk-badge">改稿可追溯</span>
+      </div>
+
+      <div class="tk-items">
+        <div class="ti">
+          <div class="ti-h">直接读写源码润色</div>
+          <p class="ti-p">Harness 直接改 .tex 和 .typ，按目标期刊风格顺句子，数值和引用键一个不动。</p>
+        </div>
+        <div class="ti">
+          <div class="ti-h">全文核对符号和编号</div>
+          <p class="ti-p">按 Trellis Spec 批量检查公式符号是否前后一致、图表编号和三线表有没有漏。</p>
+        </div>
+        <div class="ti">
+          <div class="ti-h">改完自动编译核对</div>
+          <p class="ti-p">自动跑 typst compile 和 ./build.ps1，确认没有未定义引用，同步核对双版本。</p>
+        </div>
+      </div>
+
+      <div class="tk-cli">$ typst compile main.typ &amp;&amp; ./build.ps1 &amp;&amp; paper-audit --mode gate</div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

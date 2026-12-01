@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>25 · 平时尽量别打字，直接说</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  body {
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+  .voice-slide {
+    width: 1920px;
+    height: 1080px;
+    padding: 52px 66px 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .v-badge {
+    padding: 9px 20px;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .v-note {
+    font-size: 22px;
+    color: #94A3B8;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 76px;
+    font-weight: 900;
+    line-height: 1.12;
+  }
+  .hero-sub {
+    font-size: 30px;
+    line-height: 1.48;
+    color: #CBD5E1;
+  }
+
+  .speed-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.9fr;
+    gap: 24px;
+  }
+  .sp-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 26px;
+    padding: 36px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .sp-card.blue {
+    background: var(--primary);
+    border-color: #60A5FA;
+  }
+  .sp-card.teal {
+    background: rgba(13, 148, 136, 0.24);
+    border-color: rgba(94, 234, 212, 0.42);
+  }
+  .sp-lbl {
+    font-size: 22px;
+    font-weight: 800;
+    color: #94A3B8;
+  }
+  .sp-card.blue .sp-lbl { color: #DBEAFE; }
+  .sp-card.teal .sp-lbl { color: #5EEAD4; }
+  .sp-num-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .sp-num {
+    font-family: var(--font-display);
+    font-size: 92px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .sp-unit {
+    font-size: 26px;
+    font-weight: 700;
+    color: #CBD5E1;
+  }
+  .sp-card.blue .sp-unit { color: #DBEAFE; }
+  .sp-desc {
+    font-size: 25px;
+    line-height: 1.48;
+    color: #CBD5E1;
+  }
+  .sp-card.blue .sp-desc { color: #EAF1FB; }
+  .sp-card.teal .sp-desc { color: #CCFBF1; }
+
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .r-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .r-h {
+    font-size: 26px;
+    font-weight: 800;
+    color: #60A5FA;
+  }
+  .r-p {
+    font-size: 24px;
+    line-height: 1.5;
+    color: #E2E8F0;
+  }
+</style>
+</head>
+<body>
+<div class="voice-slide">
+  <div class="top-row">
+    <span class="v-badge">05 语音输入</span>
+    <span class="v-note">平时和 AI 协作，尽量动口不动手</span>
+  </div>
+
+  <div class="hero">
+    <h1 class="hero-title">平时尽量别打字，直接说</h1>
+    <p class="hero-sub">打字嫌累时常常只丢两句话，AI 只能靠猜。直接开口说，背景、条件和想法一次就能讲全。</p>
+  </div>
+
+  <div class="speed-grid">
+    <section class="sp-card">
+      <div class="sp-lbl">平时键盘打字</div>
+      <div class="sp-num-row"><span class="sp-num">~50</span><span class="sp-unit">字 / 分钟</span></div>
+      <p class="sp-desc">为了少敲键盘会下意识省字，信息不全导致反复返工。</p>
+    </section>
+
+    <section class="sp-card blue">
+      <div class="sp-lbl">语音直接口述</div>
+      <div class="sp-num-row"><span class="sp-num">~200</span><span class="sp-unit">字 / 分钟</span></div>
+      <p class="sp-desc">跟得上正常思考速度，实验背景、假设和限制一次说完。</p>
+    </section>
+
+    <section class="sp-card teal">
+      <div class="sp-lbl">输入速度差距</div>
+      <div class="sp-num-row"><span class="sp-num">4×</span></div>
+      <p class="sp-desc">省下来的不是打字时间，是少猜错方向的返工成本。</p>
+    </section>
+  </div>
+
+  <div class="reasons">
+    <div class="r-box">
+      <div class="r-h">1. 上下文喂得饱</div>
+      <p class="r-p">把前提条件、踩过的坑和想要的结果顺嘴讲透，AI 输出稳得多。</p>
+    </div>
+    <div class="r-box">
+      <div class="r-h">2. 很配 /grill-me</div>
+      <p class="r-p">面对 Agent 连续追问设计分支，用嘴三分钟就能答完。</p>
+    </div>
+    <div class="r-box">
+      <div class="r-h">3. 随时记下灵感</div>
+      <p class="r-p">散步或看论文冒出点子，直接语音记进收件箱和滴答清单。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

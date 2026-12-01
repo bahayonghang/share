@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>18 · 管好一篇论文仓库的四个习惯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .grid-4 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 26px;
+    min-height: 0;
+  }
+  .h-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 28px;
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .h-card.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .hc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hc-num {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .h-card.cobalt .hc-num { color: #BFDBFE; }
+  .hc-tag {
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+  .h-card.cobalt .hc-tag {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+  }
+  .hc-title {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .hc-desc {
+    flex: 1;
+    font-size: 26px;
+    line-height: 1.52;
+    color: var(--ink-muted);
+  }
+  .h-card.cobalt .hc-desc { color: #EAF1FB; }
+  .hc-cmd {
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-deep);
+  }
+  .h-card.cobalt .hc-cmd {
+    background: rgba(15, 23, 42, 0.26);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #93C5FD;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">04 论文仓库与 Harness</span>
+      <h1 class="head-title">管好一篇论文仓库的四个习惯</h1>
+    </div>
+  </header>
+
+  <div class="grid-4">
+    <section class="h-card cobalt">
+      <div class="hc-top"><span class="hc-num">01</span><span class="hc-tag">多刊隔离</span></div>
+      <h2 class="hc-title">按期刊分目录，Typst 配 LaTeX</h2>
+      <p class="hc-desc">每次换投期刊都建独立子目录和构建脚本。平时用 Typst 快速改稿，再同步到 LaTeX 镜像核对，版本互不串稿。</p>
+      <div class="hc-cmd">typst compile main.typ &amp;&amp; ./build.ps1</div>
+    </section>
+
+    <section class="h-card">
+      <div class="hc-top"><span class="hc-num">02</span><span class="hc-tag">省上下文</span></div>
+      <h2 class="hc-title">分层写 AGENTS.md 和 code_map.md</h2>
+      <p class="hc-desc">根目录和各期刊目录都留一份简短文件索引。Agent 进仓库先查地图再直奔目标文件，少扫很多无关目录。</p>
+      <div class="hc-cmd">AGENTS.md -&gt; Projects-IEEE/code_map.md</div>
+    </section>
+
+    <section class="h-card">
+      <div class="hc-top"><span class="hc-num">03</span><span class="hc-tag">单一来源</span></div>
+      <h2 class="hc-title">只改源码和 .drawio，不改导出产物</h2>
+      <p class="hc-desc">改文字回 .tex 或 .typ，改图回 .drawio 重新导出。绝不手改 .pdf、.bbl 或成品 PNG，避免下次重编把改动冲掉。</p>
+      <div class="hc-cmd">drawio/*.drawio -&gt; figs/*.png</div>
+    </section>
+
+    <section class="h-card">
+      <div class="hc-top"><span class="hc-num">04</span><span class="hc-tag">配套单测</span></div>
+      <h2 class="hc-title">洗文献和压图的脚本也写测试</h2>
+      <p class="hc-desc">用 uv 锁死 Python 依赖，给 clean_bib.py 和 compress_pdf.py 补上 pytest，改脚本时不容易把整份参考文献洗坏。</p>
+      <div class="hc-cmd">uv run pytest tests/test_clean_bib.py</div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

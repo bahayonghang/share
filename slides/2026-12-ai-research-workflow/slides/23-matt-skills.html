@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>23 · Matt Pocock Skills：先问清楚，再写代码</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .gates-4 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    min-height: 0;
+  }
+  .gate {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 28px;
+    padding: 40px 32px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+  .gate.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .g-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .g-cmd {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .gate.cobalt .g-cmd { color: #FFFFFF; }
+  .g-num {
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink-subtle);
+  }
+  .gate.cobalt .g-num {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+  }
+  .g-title {
+    font-size: 33px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .g-desc {
+    font-size: 26px;
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+  .gate.cobalt .g-desc { color: #EAF1FB; }
+  .g-out {
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--surface-alt);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-deep);
+  }
+  .gate.cobalt .g-out {
+    background: rgba(255, 255, 255, 0.14);
+    color: #DBEAFE;
+  }
+  .g-block {
+    margin-top: auto;
+    min-height: 132px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .gate.cobalt .g-block {
+    background: rgba(15, 23, 42, 0.28);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .gb-k {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--coral-deep);
+  }
+  .gate.cobalt .gb-k { color: #93C5FD; }
+  .gb-v {
+    font-size: 24px;
+    line-height: 1.44;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .gate.cobalt .gb-v { color: #FFFFFF; }
+
+  .tip-bar {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 28px 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .tip-text {
+    font-size: 26px;
+    line-height: 1.45;
+  }
+  .tip-text strong {
+    color: #5EEAD4;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">04 论文仓库与 Harness</span>
+      <h1 class="head-title">Matt Pocock Skills：先问清楚，再写代码</h1>
+    </div>
+    <div class="head-meta">mattpocock/skills</div>
+  </header>
+
+  <div class="gates-4">
+    <section class="gate cobalt">
+      <div class="g-top"><span class="g-cmd">/grill-me</span><span class="g-num">01</span></div>
+      <h2 class="g-title">顺着分支追问边界</h2>
+      <p class="g-desc">先抛一个大概的实验想法，让 Agent 逐条追问数据划分、泄露风险和评价指标，答完再开工。</p>
+      <div class="g-out">产出：收敛后的设计决定</div>
+      <div class="g-block">
+        <span class="gb-k">挡住的坑</span>
+        <span class="gb-v">模型训了三天，才发现评价口径写错。</span>
+      </div>
+    </section>
+
+    <section class="gate">
+      <div class="g-top"><span class="g-cmd">to-spec</span><span class="g-num">02</span></div>
+      <h2 class="g-title">拆成小步任务单</h2>
+      <p class="g-desc">把方案写成简短 Spec，拆成几步能单独验证的小改动，不一口气改几十个文件。</p>
+      <div class="g-out">产出：可回滚的小步子任务</div>
+      <div class="g-block">
+        <span class="gb-k">挡住的坑</span>
+        <span class="gb-v">改动太大，出问题没法回滚。</span>
+      </div>
+    </section>
+
+    <section class="gate">
+      <div class="g-top"><span class="g-cmd">/tdd</span><span class="g-num">03</span></div>
+      <h2 class="g-title">先写失败测试再实现</h2>
+      <p class="g-desc">先用测试把张量形状、滑窗无穿越和 Loss 稳定性写死，再让 Agent 补全模型与指标代码。</p>
+      <div class="g-out">产出：红灯 -&gt; 绿灯回归测试</div>
+      <div class="g-block">
+        <span class="gb-k">挡住的坑</span>
+        <span class="gb-v">代码跑通了，但悄悄算错数。</span>
+      </div>
+    </section>
+
+    <section class="gate">
+      <div class="g-top"><span class="g-cmd">code-review</span><span class="g-num">04</span></div>
+      <h2 class="g-title">换模型审查与查根因</h2>
+      <p class="g-desc">换另一家工具对照 Spec 审 diff；遇到训练不收敛或报错先跑 diagnosing-bugs 查根因。</p>
+      <div class="g-out">产出：异构审查与定位记录</div>
+      <div class="g-block">
+        <span class="gb-k">挡住的坑</span>
+        <span class="gb-v">拍脑袋乱调参，越改越不知道哪坏了。</span>
+      </div>
+    </section>
+  </div>
+
+  <footer class="tip-bar">
+    <div class="tip-text"><strong>实用取舍：</strong>算子和指标老老实实走 /tdd，探索可视化直接走 prototype；答 /grill-me 追问直接开语音说，五分钟就能聊透。</div>
+  </footer>
+</div>
+</body>
+</html>

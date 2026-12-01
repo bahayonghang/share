@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>13 · Dataview 自动汇总：图片库和句子库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .two-libs {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .lib-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 28px;
+    padding: 40px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 26px;
+  }
+  .lib-card.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .lc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .lc-title {
+    font-family: var(--font-mono);
+    font-size: 34px;
+    font-weight: 800;
+  }
+  .lc-stat {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .lib-card.cobalt .lc-stat {
+    background: rgba(15, 23, 42, 0.28);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .t-pill {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .lib-card.cobalt .t-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+  }
+  .lc-desc {
+    font-size: 28px;
+    line-height: 1.56;
+    color: var(--ink-muted);
+  }
+  .lib-card.cobalt .lc-desc { color: #EAF1FB; }
+  .lc-use {
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-size: 24px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  .lib-card.cobalt .lc-use {
+    background: rgba(15, 23, 42, 0.24);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+  }
+  .lc-use strong { color: var(--primary); font-weight: 800; }
+  .lib-card.cobalt .lc-use strong { color: #93C5FD; }
+  .dv-code {
+    margin-top: auto;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: var(--navy);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    line-height: 1.48;
+    color: #93C5FD;
+  }
+  .lib-card.cobalt .dv-code {
+    background: rgba(15, 23, 42, 0.42);
+    color: #5EEAD4;
+  }
+
+  .upstream {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 24px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .up-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .up-badge {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .up-text {
+    font-size: 25px;
+    font-weight: 600;
+    color: #E2E8F0;
+  }
+  .up-note {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: #5EEAD4;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">02 鲸吞法与素材库</span>
+      <h1 class="head-title">Dataview 自动汇总：图片库和句子库</h1>
+    </div>
+    <div class="head-meta">总库无需手工维护</div>
+  </header>
+
+  <div class="two-libs">
+    <section class="lib-card">
+      <div class="lc-top">
+        <h2 class="lc-title">[[图片素材库]]</h2>
+        <span class="lc-stat">386 架构 + 3,608 图</span>
+      </div>
+      <div class="tags">
+        <span class="t-pill">#素材图/架构</span>
+        <span class="t-pill">#素材图/重画</span>
+        <span class="t-pill">#素材图/主结果</span>
+        <span class="t-pill">#素材图/消融</span>
+        <span class="t-pill">#素材图/效率</span>
+        <span class="t-pill">#素材图/回看窗口</span>
+      </div>
+      <p class="lc-desc">实验还没跑完，就能按研究方向把顶会架构图和结果表横向摊开，提前想清楚自己的论文该画哪些图、怎么排结构。</p>
+      <div class="lc-use"><strong>常见用法：</strong>开题或画图前直接筛出同方向的架构图，挑好版式再打开 Draw.io。</div>
+      <div class="dv-code">FROM "F-LiteratureNotes"<br>FLATTEN file.lists WHERE contains(L.tags, "#素材图/架构")</div>
+    </section>
+
+    <section class="lib-card cobalt">
+      <div class="lc-top">
+        <h2 class="lc-title">[[句子素材库]]</h2>
+        <span class="lc-stat">2,101 条回核原句</span>
+      </div>
+      <div class="tags">
+        <span class="t-pill">#语料/动机</span>
+        <span class="t-pill">#语料/对比</span>
+        <span class="t-pill">#语料/方法</span>
+        <span class="t-pill">#语料/结果</span>
+        <span class="t-pill">#语料/局限</span>
+        <span class="t-pill">#语料/可引用</span>
+      </div>
+      <p class="lc-desc">把同一方向的动机批评、复杂度对比和局限说明自动聚在一起，写稿时先搭好段落骨架，再交给写作 Skill 展开。</p>
+      <div class="lc-use"><strong>常见用法：</strong>写引言或相关工作时，先挑 10~20 句带页码原话连同出处喂给模型。</div>
+      <div class="dv-code">FROM "F-LiteratureNotes" AND #方向/Transformers<br>WHERE contains(L.tags, "#语料/可引用")</div>
+    </section>
+  </div>
+
+  <footer class="upstream">
+    <div class="up-left">
+      <span class="up-badge">上游入库</span>
+      <span class="up-text">arXiv 订阅、Deep Research 或 Grok Bot 追到新论文后入 Zotero，再按批跑进这两个库。</span>
+    </div>
+    <span class="up-note">按标签写一次，总库自动更新</span>
+  </footer>
+</div>
+</body>
+</html>

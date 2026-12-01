@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>03 · 整套流程怎么串起来</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .voice-bar {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 22px 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .vb-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .vb-tag {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .vb-text {
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .vb-logos {
+    display: flex;
+    gap: 12px;
+  }
+  .v-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .v-chip img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .stages {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    min-height: 0;
+  }
+  .stage-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 34px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .stage-card.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .st-top {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .st-num {
+    align-self: flex-start;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .stage-card.cobalt .st-num {
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .st-title {
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .st-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .st-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+  .st-logo img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+  .st-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 26px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .stage-card.cobalt .st-body {
+    color: rgba(255, 255, 255, 0.94);
+  }
+  .st-stat {
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .stage-card.cobalt .st-stat {
+    border-color: #FFFFFF;
+  }
+  .st-k { font-size: 19px; font-weight: 700; color: var(--ink-subtle); white-space: nowrap; }
+  .st-v { font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: var(--primary); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">整体结构</span>
+      <h1 class="head-title">整套流程分成四段，全程用语音输入</h1>
+    </div>
+  </header>
+
+  <div class="voice-bar">
+    <div class="vb-left">
+      <span class="vb-tag">交互入口</span>
+      <span class="vb-text">平时尽量不打字，用语音直接把背景和需求讲给工具听</span>
+    </div>
+    <div class="vb-logos">
+      <span class="v-chip"><img src="../assets/logos/doubao.png" alt="豆包">豆包输入法</span>
+      <span class="v-chip"><img src="../assets/logos/wetype.png" alt="微信">微信输入法</span>
+    </div>
+  </div>
+
+  <div class="stages">
+    <section class="stage-card">
+      <div class="st-top">
+        <span class="st-num">01</span>
+        <h2 class="st-title">日常工具与本地存储</h2>
+        <div class="st-logos">
+          <span class="st-logo"><img src="../assets/logos/ticktick.svg" alt="滴答"></span>
+          <span class="st-logo"><img src="../assets/logos/grok.svg" alt="Grok"></span>
+          <span class="st-logo"><img src="../assets/logos/zotero.svg" alt="Zotero"></span>
+          <span class="st-logo"><img src="../assets/logos/obsidian.svg" alt="Obsidian"></span>
+        </div>
+      </div>
+      <div class="st-body">
+        <p>滴答清单配 Grok Bot 管日程和提醒。</p>
+        <p>文献、笔记和稿件全部落本地纯文本，不锁死在网页平台里。</p>
+      </div>
+      <div class="st-stat"><span class="st-k">书目库</span><span class="st-v">1,803 条</span></div>
+    </section>
+
+    <section class="stage-card cobalt">
+      <div class="st-top">
+        <span class="st-num">02</span>
+        <h2 class="st-title">AI 鲸吞与素材库</h2>
+        <div class="st-logos">
+          <span class="st-logo"><img src="../assets/logos/obsidian.svg" alt="Obsidian"></span>
+          <span class="st-logo"><img src="../assets/logos/drawio.svg" alt="Draw.io"></span>
+          <span class="st-logo"><img src="../assets/logos/python.svg" alt="Python"></span>
+        </div>
+      </div>
+      <div class="st-body">
+        <p>用两个 Skill 批量读论文、摘原句，并用 Draw.io 重画核心图。</p>
+        <p>Dataview 自动汇总成图片库和句子库，写稿时直接查。</p>
+      </div>
+      <div class="st-stat"><span class="st-k">素材库</span><span class="st-v">386 图 · 2,101 句</span></div>
+    </section>
+
+    <section class="stage-card">
+      <div class="st-top">
+        <span class="st-num">03</span>
+        <h2 class="st-title">写作 Skill 与审稿</h2>
+        <div class="st-logos">
+          <span class="st-logo"><img src="../assets/logos/latex.svg" alt="LaTeX"></span>
+          <span class="st-logo"><img src="../assets/logos/typst.svg" alt="Typst"></span>
+          <span class="st-logo"><img src="../assets/logos/drawio.svg" alt="Draw.io"></span>
+        </div>
+      </div>
+      <div class="st-body">
+        <p>把润色、查本地引用、画图、模拟审稿和投稿信拆成 6 个固定 Skill。</p>
+        <p>脚本检查细节，模型负责改写，不碰实验数值和公式。</p>
+      </div>
+      <div class="st-stat"><span class="st-k">写作套件</span><span class="st-v">6 个 Skill</span></div>
+    </section>
+
+    <section class="stage-card">
+      <div class="st-top">
+        <span class="st-num">04</span>
+        <h2 class="st-title">论文仓库与 Harness</h2>
+        <div class="st-logos">
+          <span class="st-logo"><img src="../assets/logos/claude.svg" alt="Claude"></span>
+          <span class="st-logo"><img src="../assets/logos/openai.svg" alt="Codex"></span>
+          <span class="st-logo"><img src="../assets/logos/antigravity.png" alt="Antigravity"></span>
+          <span class="st-logo"><img src="../assets/logos/git.svg" alt="Git"></span>
+        </div>
+      </div>
+      <div class="st-body">
+        <p>Claude Code、Codex 和 Antigravity 混用，共同读取仓库里的 Trellis 规范。</p>
+        <p>配合 Matt Skills，同时管实验代码和论文源码。</p>
+      </div>
+      <div class="st-stat"><span class="st-k">单篇论文库</span><span class="st-v">319 次提交</span></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

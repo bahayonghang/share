@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>02 · 以前做科研最卡手的四件事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .col-heads {
+    display: grid;
+    grid-template-columns: 236px 1fr 72px 1.12fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .ch-box {
+    padding: 14px 24px;
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-dim { background: var(--surface); color: var(--ink-muted); border: 1.5px solid var(--border); justify-content: center; }
+  .ch-old { background: var(--coral-soft); color: var(--coral-deep); border: 1.5px solid #FECACA; }
+  .ch-new { background: var(--primary); color: #FFFFFF; }
+
+  .rows {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 20px;
+    min-height: 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 236px 1fr 72px 1.12fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .dim-cell {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .dim-num {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: #60A5FA;
+  }
+  .dim-name {
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .old-cell {
+    background: #FAFBFD;
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 32px;
+    display: flex;
+    align-items: center;
+    font-size: 27px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+  }
+  .arrow-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arrow-dot {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    border: 1.5px solid #BFDBFE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .new-cell {
+    background: var(--surface);
+    border: 1.5px solid #BFDBFE;
+    border-radius: 22px;
+    padding: 26px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .new-text {
+    font-size: 27px;
+    line-height: 1.48;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .new-tag {
+    flex-shrink: 0;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--teal-deep);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">为什么折腾这套</span>
+      <h1 class="head-title">以前做科研最卡手的四件事</h1>
+    </div>
+  </header>
+
+  <div class="col-heads">
+    <div class="ch-box ch-dim">环节</div>
+    <div class="ch-box ch-old"><span>以前的做法</span></div>
+    <div></div>
+    <div class="ch-box ch-new"><span>现在的做法</span></div>
+  </div>
+
+  <div class="rows">
+    <div class="row">
+      <div class="dim-cell"><span class="dim-num">01</span><span class="dim-name">读论文</span></div>
+      <div class="old-cell">一篇篇下载 PDF 零散划线，写综述或开题时还是拼不出全貌。</div>
+      <div class="arrow-cell">
+        <div class="arrow-dot"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke="#1A4FD6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="new-cell">
+        <div class="new-text">按鲸吞法批量让 AI 精读、复刻架构图，自动汇进本地素材库。</div>
+        <span class="new-tag">921 篇 / 386 图</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="dim-cell"><span class="dim-num">02</span><span class="dim-name">改稿换投</span></div>
+      <div class="old-cell">换投期刊要手动调排版和引用，每次新开 AI 对话都得重新讲一遍背景。</div>
+      <div class="arrow-cell">
+        <div class="arrow-dot"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke="#1A4FD6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="new-cell">
+        <div class="new-text">按期刊分目录放稿件，把格式、引文和写作要求写进仓库 Spec。</div>
+        <span class="new-tag">71 个归档任务</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="dim-cell"><span class="dim-num">03</span><span class="dim-name">写实验代码</span></div>
+      <div class="old-cell">代码跑通就开训，跑完好几天才发现滑窗泄露或评价指标写错。</div>
+      <div class="arrow-cell">
+        <div class="arrow-dot"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke="#1A4FD6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="new-cell">
+        <div class="new-text">写代码前先让 Agent 追问边界，算子和指标先写测试再实现。</div>
+        <span class="new-tag">319 次提交</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="dim-cell"><span class="dim-num">04</span><span class="dim-name">给 AI 提需求</span></div>
+      <div class="old-cell">打字嫌累，常常只丢一两句短指令，上下文不全导致 AI 反复猜错。</div>
+      <div class="arrow-cell">
+        <div class="arrow-dot"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke="#1A4FD6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="new-cell">
+        <div class="new-text">平时改用豆包和微信语音直接口述，一口气把条件和思路说透。</div>
+        <span class="new-tag">约 4 倍语速</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

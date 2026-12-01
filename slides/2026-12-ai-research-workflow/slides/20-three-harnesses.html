@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>20 · Claude Code、Codex、Antigravity 怎么分工</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .cols-3 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    min-height: 0;
+  }
+  .h-col {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 28px;
+    padding: 36px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .h-col.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .hc-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hc-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .hc-logo img { width: 34px; height: 34px; object-fit: contain; }
+  .hc-name { font-size: 32px; font-weight: 900; line-height: 1.2; }
+  .hc-sub { font-size: 19px; color: var(--ink-subtle); margin-top: 4px; }
+  .h-col.cobalt .hc-sub { color: #DBEAFE; }
+
+  .hc-role {
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .h-col.cobalt .hc-role {
+    background: rgba(15, 23, 42, 0.25);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+  .hc-points {
+    flex: 1;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+  }
+  .hc-points p {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    font-size: 25px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .h-col.cobalt .hc-points p {
+    background: rgba(15, 23, 42, 0.2);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #EAF1FB;
+  }
+  .hc-points strong {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .h-col.cobalt .hc-points strong { color: #93C5FD; }
+
+  .hc-cli {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--navy);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: #5EEAD4;
+  }
+  .h-col.cobalt .hc-cli {
+    background: rgba(15, 23, 42, 0.42);
+  }
+
+  .shared-bar {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 22px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .sb-text {
+    font-size: 25px;
+    font-weight: 700;
+  }
+  .sb-pills {
+    display: flex;
+    gap: 12px;
+  }
+  .sb-pill {
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: #93C5FD;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">04 论文仓库与 Harness</span>
+      <h1 class="head-title">Claude Code、Codex、Antigravity 怎么分工</h1>
+    </div>
+  </header>
+
+  <div class="cols-3">
+    <section class="h-col cobalt">
+      <div class="hc-head">
+        <div class="hc-logo"><img src="../assets/logos/claude.svg" alt="Claude Code"></div>
+        <div>
+          <h2 class="hc-name">Claude Code</h2>
+          <div class="hc-sub">Anthropic · 终端 / IDE</div>
+        </div>
+      </div>
+      <div class="hc-role">主力写代码和精修论文</div>
+      <div class="hc-points">
+        <p><strong>特点：</strong>支持 CLAUDE.md、Hooks、Subagents 和 Git Worktree 隔离。</p>
+        <p><strong>常干的活：</strong>复杂模型重构、逐节改 LaTeX、整理审稿回复和查编译报错。</p>
+      </div>
+      <div class="hc-cli">$ claude</div>
+    </section>
+
+    <section class="h-col">
+      <div class="hc-head">
+        <div class="hc-logo"><img src="../assets/logos/openai.svg" alt="Codex"></div>
+        <div>
+          <h2 class="hc-name">OpenAI Codex</h2>
+          <div class="hc-sub">CLI / Desktop App / Cloud</div>
+        </div>
+      </div>
+      <div class="hc-role">并行后台任务与异构审查</div>
+      <div class="hc-points">
+        <p><strong>特点：</strong>原生分层读 AGENTS.md，桌面端能同时挂多个仓库的后台线程。</p>
+        <p><strong>常干的活：</strong>让它独立审 Claude 写完的 diff，以及离线跑批量脚本测试。</p>
+      </div>
+      <div class="hc-cli">$ codex .</div>
+    </section>
+
+    <section class="h-col">
+      <div class="hc-head">
+        <div class="hc-logo"><img src="../assets/logos/antigravity.png" alt="Antigravity"></div>
+        <div>
+          <h2 class="hc-name">Google Antigravity</h2>
+          <div class="hc-sub">DeepMind · IDE / 2.0 / CLI</div>
+        </div>
+      </div>
+      <div class="hc-role">多代理编排与视觉抽检</div>
+      <div class="hc-points">
+        <p><strong>特点：</strong>支持 /swarm 多代理协作、结构化 Plan 和内置浏览器核验。</p>
+        <p><strong>常干的活：</strong>大跨度方案规划、按需切不同模型，以及幻灯片和图表渲染自查。</p>
+      </div>
+      <div class="hc-cli">$ agy</div>
+    </section>
+  </div>
+
+  <footer class="shared-bar">
+    <div class="sb-text">三家工具读的是仓库里同一套纯文本规范，以后换工具或换模型，不用把规矩重教一遍。</div>
+    <div class="sb-pills">
+      <span class="sb-pill">AGENTS.md</span>
+      <span class="sb-pill">.agents/skills/</span>
+      <span class="sb-pill">.trellis/</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

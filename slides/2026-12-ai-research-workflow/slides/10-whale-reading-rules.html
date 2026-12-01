@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>10 · 批量跑千篇论文，笔记怎么不写乱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.18fr 0.88fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .note-card {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 28px;
+    padding: 38px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nc-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nc-title { font-size: 32px; font-weight: 900; }
+  .nc-file {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    color: #93C5FD;
+  }
+  .zones {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .zone {
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 5px solid #64748B;
+    border-radius: 14px;
+    padding: 20px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .zone.blue { border-left-color: #60A5FA; background: rgba(59, 130, 246, 0.16); }
+  .zone.teal { border-left-color: #2DD4BF; background: rgba(13, 148, 136, 0.18); }
+  .zone.amber { border-left-color: #FBBF24; background: rgba(245, 158, 11, 0.14); }
+  .z-tag {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: #E2E8F0;
+  }
+  .zone.blue .z-tag { color: #93C5FD; }
+  .zone.teal .z-tag { color: #5EEAD4; }
+  .zone.amber .z-tag { color: #FDE68A; }
+  .z-desc {
+    font-size: 24px;
+    line-height: 1.45;
+    color: #CBD5E1;
+  }
+
+  .rules-col {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .rule {
+    flex: 1;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 34px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  .rule.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .r-num {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .rule.cobalt .r-num { color: #BFDBFE; }
+  .r-title { font-size: 30px; font-weight: 900; line-height: 1.25; }
+  .r-desc { font-size: 25px; line-height: 1.5; color: var(--ink-muted); }
+  .rule.cobalt .r-desc { color: #E2E8F0; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">02 鲸吞法与素材库</span>
+      <h1 class="head-title">批量跑千篇论文，笔记怎么不写乱</h1>
+    </div>
+    <div class="head-meta">双 Skill 锚点解耦</div>
+  </header>
+
+  <div class="split">
+    <section class="note-card">
+      <div class="nc-head">
+        <h2 class="nc-title">单篇文献笔记的四段分区</h2>
+        <div class="nc-file">YYYY_Author_ShortTitle_KEY-8CHAR.md</div>
+      </div>
+
+      <div class="zones">
+        <div class="zone amber">
+          <div class="z-tag">Metadata / Abstract / 人工笔记区</div>
+          <div class="z-desc">自己写的批注和元数据只读保护，AI 和脚本都不改。</div>
+        </div>
+        <div class="zone blue">
+          <div class="z-tag">&lt;!-- paper-read:ai-start ... ai-end --&gt;</div>
+          <div class="z-desc">全文解读、Mermaid 机制图和简短评价，重跑只更新这段。</div>
+        </div>
+        <div class="zone teal">
+          <div class="z-tag">&lt;!-- jingtun:start ... jingtun:end --&gt;</div>
+          <div class="z-desc">原图和 Draw.io 复刻、结果图和带页码原句，追加在文末。</div>
+        </div>
+        <div class="zone">
+          <div class="z-tag">## 关联笔记 + [[wikilinks]]</div>
+          <div class="z-desc">只链库里真实存在的笔记，跑 check_note.py 防止断链。</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="rules-col">
+      <div class="rule cobalt">
+        <span class="r-num">规矩 01</span>
+        <h3 class="r-title">只增不删，不碰锚点外</h3>
+        <p class="r-desc">脚本比对锚点外字节，动了外面任何一行立刻中止。</p>
+      </div>
+      <div class="rule">
+        <span class="r-num">规矩 02</span>
+        <h3 class="r-title">逐篇检查，25 分钟止损</h3>
+        <p class="r-desc">每篇都跑字段检查和页码回核。遇到太复杂的架构图超时就先留原图。</p>
+      </div>
+      <div class="rule">
+        <span class="r-num">规矩 03</span>
+        <h3 class="r-title">每批 20 篇记台账</h3>
+        <p class="r-desc">按批次记完成清单，中断后按目录续跑，不会重插。</p>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

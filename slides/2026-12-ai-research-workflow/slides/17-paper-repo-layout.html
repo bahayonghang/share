@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>17 · 把论文当代码仓库来管：真实目录</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.32fr 0.74fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .tree-card {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 28px;
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .tree-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tree-title {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .tree-tag {
+    font-size: 18px;
+    font-weight: 700;
+    color: #93C5FD;
+  }
+  .tree-rows {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(9, 1fr);
+    gap: 10px;
+    min-height: 0;
+  }
+  .t-row {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 0 22px;
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    align-items: center;
+    gap: 22px;
+  }
+  .t-row.hi {
+    background: rgba(26, 79, 214, 0.34);
+    border: 1px solid rgba(147, 197, 253, 0.34);
+  }
+  .t-row.teal {
+    background: rgba(13, 148, 136, 0.24);
+    border: 1px solid rgba(94, 234, 212, 0.32);
+  }
+  .t-path {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 700;
+    color: #93C5FD;
+    white-space: nowrap;
+  }
+  .t-row.teal .t-path { color: #5EEAD4; }
+  .t-desc {
+    font-size: 23px;
+    color: #E2E8F0;
+    white-space: nowrap;
+  }
+
+  .stats-col {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-radius: 28px;
+    padding: 40px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .sc-kicker {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: #BFDBFE;
+  }
+  .sc-title {
+    font-size: 32px;
+    font-weight: 900;
+    margin-top: 6px;
+  }
+  .kpi-stack {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .kpi-item {
+    background: rgba(15, 23, 42, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .ki-val {
+    font-family: var(--font-display);
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ki-lbl {
+    font-size: 24px;
+    font-weight: 700;
+    color: #DBEAFE;
+    text-align: right;
+  }
+  .sc-foot {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 22px;
+    line-height: 1.5;
+    color: #DBEAFE;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">04 论文仓库与 Harness</span>
+      <h1 class="head-title">把论文当代码仓库来管：真实目录</h1>
+    </div>
+    <div class="head-meta">脱敏自单篇在投论文仓库</div>
+  </header>
+
+  <div class="split">
+    <section class="tree-card">
+      <div class="tree-head">
+        <h2 class="tree-title">soft-sensor-fusion-diffusion/</h2>
+        <span class="tree-tag">实测仓库结构</span>
+      </div>
+      <div class="tree-rows">
+        <div class="t-row hi"><span class="t-path">Projects-IEEE/</span><span class="t-desc">CYB / TIE / TII / TIM / TSMC 五刊独立目录</span></div>
+        <div class="t-row hi"><span class="t-path">projects-Elsevier/EAAI/</span><span class="t-desc">Typst 主稿加同步 LaTeX 镜像</span></div>
+        <div class="t-row"><span class="t-path">typst-paper/</span><span class="t-desc">论文稿和答辩 PPT（毫秒级编译）</span></div>
+        <div class="t-row"><span class="t-path">drawio/*.drawio</span><span class="t-desc">19 份架构原图，导出 PNG 只供引用</span></div>
+        <div class="t-row"><span class="t-path">materials/ &amp; problems/</span><span class="t-desc">共享 refs.bib、改稿计划和推导备忘</span></div>
+        <div class="t-row"><span class="t-path">review_results/</span><span class="t-desc">历次模拟审稿报告与返修记录</span></div>
+        <div class="t-row"><span class="t-path">src/ + tests/ + uv.lock</span><span class="t-desc">clean_bib.py 和 compress_pdf.py 配 pytest</span></div>
+        <div class="t-row teal"><span class="t-path">AGENTS.md + code_map.md</span><span class="t-desc">根目录和子目录分层导航说明</span></div>
+        <div class="t-row teal"><span class="t-path">.trellis/ + .agents/</span><span class="t-desc">71 个归档任务、论文 Spec 和写作 Skill</span></div>
+      </div>
+    </section>
+
+    <aside class="stats-col">
+      <div>
+        <div class="sc-kicker">REPO METRICS</div>
+        <h2 class="sc-title">一篇论文跑下来的记录</h2>
+      </div>
+      <div class="kpi-stack">
+        <div class="kpi-item">
+          <span class="ki-val">319</span>
+          <span class="ki-lbl">次 Git 提交</span>
+        </div>
+        <div class="kpi-item">
+          <span class="ki-val">71</span>
+          <span class="ki-lbl">个归档任务</span>
+        </div>
+        <div class="kpi-item">
+          <span class="ki-val">19</span>
+          <span class="ki-lbl">份 Draw.io 原图</span>
+        </div>
+      </div>
+      <div class="sc-foot">仓库同时兼容 .claude、.codex 和 .agents，不同工具打开都读同一套文件。</div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

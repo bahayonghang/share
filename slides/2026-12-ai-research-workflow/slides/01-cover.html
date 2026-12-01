@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>01 · 我的 AI 科研工作流</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .cover-slide {
+    width: 1920px;
+    height: 1080px;
+    padding: 44px 60px 46px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .top-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .nav-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-strong);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .main-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.38fr 0.92fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 26px;
+  }
+  .hero-block {
+    flex: 1;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    padding: 50px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero-title .accent {
+    color: var(--primary);
+  }
+  .hero-sub {
+    font-size: 29px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    max-width: 900px;
+  }
+  .tools-strip {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tools-label {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-subtle);
+    letter-spacing: 0.04em;
+  }
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+  .logo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .logo-item img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .right-hero {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-radius: 30px;
+    padding: 46px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .rh-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rh-kicker {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: #BFDBFE;
+  }
+  .rh-title {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .kpi-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .kpi-box {
+    background: rgba(15, 23, 42, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  .kpi-val {
+    font-family: var(--font-display);
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-lbl {
+    font-size: 24px;
+    font-weight: 700;
+    color: #E2E8F0;
+  }
+  .rh-foot {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 22px;
+    line-height: 1.5;
+    color: #DBEAFE;
+  }
+</style>
+</head>
+<body>
+<div class="cover-slide">
+  <nav class="top-nav">
+    <div class="nav-pill"><span class="nav-num">1</span>基础工具</div>
+    <div class="nav-pill"><span class="nav-num">2</span>鲸吞法与素材库</div>
+    <div class="nav-pill"><span class="nav-num">3</span>写作与审稿</div>
+    <div class="nav-pill"><span class="nav-num">4</span>论文仓库与 Harness</div>
+    <div class="nav-pill"><span class="nav-num">5</span>语音输入</div>
+  </nav>
+
+  <div class="main-grid">
+    <div class="left-col">
+      <section class="hero-block">
+        <span class="hero-kicker">个人经验分享</span>
+        <h1 class="hero-title">
+          我的 <span class="accent">AI 科研</span><br>日常工作流
+        </h1>
+        <p class="hero-sub">
+          从日常日程、批量读论文、Draw.io 重画架构图，到写实验代码和改稿投稿，我平时实际在跑的一套工具链。
+        </p>
+      </section>
+
+      <section class="tools-strip">
+        <div class="tools-label">用到的主要工具</div>
+        <div class="logo-grid">
+          <div class="logo-item"><img src="../assets/logos/ticktick.svg" alt="滴答清单">滴答清单</div>
+          <div class="logo-item"><img src="../assets/logos/grok.svg" alt="Grok Bot">Grok Bot</div>
+          <div class="logo-item"><img src="../assets/logos/zotero.svg" alt="Zotero">Zotero</div>
+          <div class="logo-item"><img src="../assets/logos/obsidian.svg" alt="Obsidian">Obsidian</div>
+          <div class="logo-item"><img src="../assets/logos/drawio.svg" alt="Draw.io">Draw.io</div>
+          <div class="logo-item"><img src="../assets/logos/latex.svg" alt="LaTeX">LaTeX</div>
+          <div class="logo-item"><img src="../assets/logos/typst.svg" alt="Typst">Typst</div>
+          <div class="logo-item"><img src="../assets/logos/claude.svg" alt="Claude">Claude</div>
+          <div class="logo-item"><img src="../assets/logos/openai.svg" alt="Codex">Codex</div>
+          <div class="logo-item"><img src="../assets/logos/antigravity.png" alt="Antigravity">Antigravity</div>
+          <div class="logo-item"><img src="../assets/logos/doubao.png" alt="豆包">豆包语音</div>
+          <div class="logo-item"><img src="../assets/logos/wetype.png" alt="微信输入法">微信输入</div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="right-hero">
+      <div class="rh-head">
+        <span class="rh-kicker">实测样本规模</span>
+        <h2 class="rh-title">两个真实本地仓库的记录</h2>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-val">1,511</div>
+          <div class="kpi-lbl">篇文献笔记</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">386</div>
+          <div class="kpi-lbl">份 Draw.io 复刻</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">319</div>
+          <div class="kpi-lbl">次论文 Git 提交</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">71</div>
+          <div class="kpi-lbl">个归档 Trellis 任务</div>
+        </div>
+      </div>
+
+      <div class="rh-foot">
+        后面演示的目录、脚本、截图和数字都来自个人笔记库与一篇在投论文仓库，敏感信息已脱敏。
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>
