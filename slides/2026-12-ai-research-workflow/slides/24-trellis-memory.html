@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>24 · Trellis：新开对话不用从头解释</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .mem-col {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .mem-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .mem-card.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .mc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .mc-path {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .mem-card.cobalt .mc-path { color: #FFFFFF; }
+  .mc-tag {
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .mem-card.cobalt .mc-tag {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+  }
+  .mc-desc {
+    font-size: 26px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .mem-card.cobalt .mc-desc { color: #EAF1FB; }
+
+  .wt-card {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 28px;
+    padding: 40px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .wt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wt-title { font-size: 32px; font-weight: 900; }
+  .wt-badge {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.2);
+    color: #5EEAD4;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .branches {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  .br {
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 5px solid #60A5FA;
+    border-radius: 16px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .br.teal { border-left-color: #2DD4BF; }
+  .br.amber { border-left-color: #FBBF24; }
+  .br-name {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 800;
+    color: #93C5FD;
+  }
+  .br.teal .br-name { color: #5EEAD4; }
+  .br.amber .br-name { color: #FDE68A; }
+  .br-desc {
+    font-size: 24px;
+    line-height: 1.45;
+    color: #E2E8F0;
+  }
+  .wt-foot {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 23px;
+    line-height: 1.5;
+    color: #CBD5E1;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">05 论文仓库与 Harness</span>
+      <h1 class="head-title">Trellis：新开对话不用从头解释</h1>
+    </div>
+    <div class="head-meta">@mindfoldhq/trellis</div>
+  </header>
+
+  <div class="split">
+    <div class="mem-col">
+      <section class="mem-card cobalt">
+        <div class="mc-head">
+          <span class="mc-path">.trellis/spec/</span>
+          <span class="mc-tag">规则自动加载</span>
+        </div>
+        <p class="mc-desc">排版、引用和代码规矩写进这里一次，后面不管开哪个新会话都会自动读进去，不用每次反复叮嘱。</p>
+      </section>
+
+      <section class="mem-card">
+        <div class="mc-head">
+          <span class="mc-path">.trellis/research/</span>
+          <span class="mc-tag">专题调研沉淀</span>
+        </div>
+        <p class="mc-desc">把文献对照、实验分析与阶段性调研结论按主题存下来，后续写稿和复盘直接复用，不用反复重查。</p>
+      </section>
+
+      <section class="mem-card">
+        <div class="mc-head">
+          <span class="mc-path">.trellis/workspace/</span>
+          <span class="mc-tag">跨工具接力</span>
+        </div>
+        <p class="mc-desc">记下查出来的结论和确认过的决定。上午 Claude 跑一半，下午换 Codex 读日志直接接着干。</p>
+      </section>
+    </div>
+
+    <aside class="wt-card">
+      <div class="wt-head">
+        <h2 class="wt-title">Git Worktree 并行干活</h2>
+        <span class="wt-badge">独立工作目录</span>
+      </div>
+      <div class="branches">
+        <div class="br">
+          <div class="br-name">main</div>
+          <div class="br-desc">随时能编译通过的稳定主稿。</div>
+        </div>
+        <div class="br teal">
+          <div class="br-name">wt-ablation</div>
+          <div class="br-desc">单开目录跑新的消融实验和画图脚本。</div>
+        </div>
+        <div class="br amber">
+          <div class="br-name">wt-eaai-latex</div>
+          <div class="br-desc">同步调另一本期刊的 LaTeX 主稿与 Typst 初稿。</div>
+        </div>
+      </div>
+      <div class="wt-foot">三条线各占独立目录，写实验和改稿同时推进也不会把分支改乱。</div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

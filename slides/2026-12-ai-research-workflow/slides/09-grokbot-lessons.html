@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>09 · 用好 Personal Agents 的三条经验</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .cards-3 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    min-height: 0;
+  }
+  .lesson {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 28px;
+    padding: 46px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+  .lesson.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .ls-num {
+    font-family: var(--font-display);
+    font-size: 76px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .lesson.cobalt .ls-num {
+    color: rgba(255, 255, 255, 0.56);
+  }
+  .ls-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ls-title {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .ls-desc {
+    font-size: 28px;
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+  .lesson.cobalt .ls-desc {
+    color: #EAF1FB;
+  }
+  .ls-ex {
+    padding: 24px 26px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-size: 25px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .lesson.cobalt .ls-ex {
+    background: rgba(15, 23, 42, 0.24);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+  .ls-ex strong {
+    color: var(--primary);
+    font-weight: 800;
+  }
+  .lesson.cobalt .ls-ex strong {
+    color: #93C5FD;
+  }
+  .foot-note {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 30px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .fn-text {
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .fn-badge {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: #93C5FD;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">02 基础工具</span>
+      <h1 class="head-title">用好 Personal Agents 的三条经验</h1>
+    </div>
+    <div class="head-meta">整理自个人笔记库</div>
+  </header>
+
+  <div class="cards-3">
+    <section class="lesson">
+      <div class="ls-num">01</div>
+      <div class="ls-body">
+        <h2 class="ls-title">给目标，不写死步骤</h2>
+        <p class="ls-desc">把最后要交什么结果说清楚，具体分几步、先查哪边，留给 Agent 自己定。</p>
+      </div>
+      <div class="ls-ex"><strong>做法：</strong>要求每天 9 点前整理好当日 DDL 和新 arXiv 摘要，不写死点击顺序。</div>
+    </section>
+
+    <section class="lesson cobalt">
+      <div class="ls-num">02</div>
+      <div class="ls-body">
+        <h2 class="ls-title">按带新人来教</h2>
+        <p class="ls-desc">讲清常用软件、优先级和出错停手规则，让它复述一遍理解。</p>
+      </div>
+      <div class="ls-ex"><strong>做法：</strong>听完复述发现理解偏了当场改，比事后补救省事得多。</div>
+    </section>
+
+    <section class="lesson">
+      <div class="ls-num">03</div>
+      <div class="ls-body">
+        <h2 class="ls-title">先跑通，再配 Routine</h2>
+        <p class="ls-desc">先跑几次单次任务摸清边界，稳定后挂定时任务，按结果校准。</p>
+      </div>
+      <div class="ls-ex"><strong>做法：</strong>每周看一次自动建的待办，哪些该留、哪些多余直接告诉它。</div>
+    </section>
+  </div>
+
+  <footer class="foot-note">
+    <div class="fn-text">比起一口气装几十个现成插件，把自己的判断标准和反馈节奏讲清楚更管用。</div>
+    <span class="fn-badge">目标 · 培训 · 反馈</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>11 · 真实 Obsidian 笔记库长什么样</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.28fr 0.78fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .tree-card {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 28px;
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .tree-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tree-title {
+    font-size: 30px;
+    font-weight: 800;
+  }
+  .tree-tag {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: #93C5FD;
+  }
+  .tree-rows {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(9, 1fr);
+    gap: 10px;
+    min-height: 0;
+  }
+  .t-row {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 0 22px;
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    align-items: center;
+    gap: 22px;
+  }
+  .t-row.hi {
+    background: rgba(26, 79, 214, 0.34);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+  }
+  .t-row.teal {
+    background: rgba(13, 148, 136, 0.24);
+    border: 1px solid rgba(94, 234, 212, 0.32);
+  }
+  .t-path {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 700;
+    color: #93C5FD;
+    white-space: nowrap;
+  }
+  .t-row.teal .t-path { color: #5EEAD4; }
+  .t-desc {
+    font-size: 23px;
+    color: #E2E8F0;
+    white-space: nowrap;
+  }
+
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .rule-card {
+    flex: 1;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 34px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .rule-card.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .rc-num {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .rule-card.cobalt .rc-num { color: #BFDBFE; }
+  .rc-title {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .rc-desc {
+    font-size: 25px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .rule-card.cobalt .rc-desc { color: #E2E8F0; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">02 基础工具</span>
+      <h1 class="head-title">真实 Obsidian 笔记库长什么样</h1>
+    </div>
+    <div class="head-meta">A~I 九段目录</div>
+  </header>
+
+  <div class="split">
+    <section class="tree-card">
+      <div class="tree-head">
+        <h2 class="tree-title">本地笔记库顶层目录</h2>
+        <span class="tree-tag">Vault Layout</span>
+      </div>
+      <div class="tree-rows">
+        <div class="t-row"><span class="t-path">A-Inbox / B-DailyLife</span><span class="t-desc">碎片想法与每日记录</span></div>
+        <div class="t-row"><span class="t-path">C-Templates/</span><span class="t-desc">文献解读与 Dataview 模板</span></div>
+        <div class="t-row hi"><span class="t-path">D-Resources/D6-文献素材/</span><span class="t-desc">单篇素材目录与 Draw.io 矢量原稿</span></div>
+        <div class="t-row"><span class="t-path">E-Projects/</span><span class="t-desc">在研课题和项目笔记</span></div>
+        <div class="t-row hi"><span class="t-path">F-LiteratureNotes/</span><span class="t-desc">平铺文献笔记（按 Key 绑定）</span></div>
+        <div class="t-row hi"><span class="t-path">G-LiteratureDatabase/</span><span class="t-desc">图片素材库、句子素材库与缺口页</span></div>
+        <div class="t-row"><span class="t-path">H-LiteratureCardNotes/</span><span class="t-desc">卡片笔记和主题索引</span></div>
+        <div class="t-row"><span class="t-path">I-Area/I1-Research/</span><span class="t-desc">长期研究方向与综述笔记</span></div>
+        <div class="t-row teal"><span class="t-path">.trellis/ + .agents/</span><span class="t-desc">笔记库自带的规范和 Skill</span></div>
+      </div>
+    </section>
+
+    <aside class="right-col">
+      <div class="rule-card cobalt">
+        <span class="rc-num">习惯 01</span>
+        <h3 class="rc-title">全部挂在 8 位 Key 上</h3>
+        <p class="rc-desc">文献笔记和素材文件夹都带 Zotero 8 位 Item Key，论文改名也不丢关联。</p>
+      </div>
+      <div class="rule-card">
+        <span class="rc-num">习惯 02</span>
+        <h3 class="rc-title">文本和原图进 Git</h3>
+        <p class="rc-desc">Markdown 和 .drawio 源码进仓库，大量结果截图不提交，凭脚本按需重切。</p>
+      </div>
+      <div class="rule-card">
+        <span class="rc-num">习惯 03</span>
+        <h3 class="rc-title">每晚定时自动提交</h3>
+        <p class="rc-desc">定时脚本把当天新增的笔记和画图自动备份到 Git，不怕误删。</p>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

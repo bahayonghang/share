@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>12 · AI 鲸吞法：先看全局，再批量精读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .kpi.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .k-val {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .kpi.cobalt .k-val { color: #FFFFFF; }
+  .k-lbl {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .kpi.cobalt .k-lbl { color: #DBEAFE; }
+  .k-sub {
+    font-size: 18px;
+    color: var(--ink-subtle);
+  }
+  .kpi.cobalt .k-sub { color: #BFDBFE; }
+
+  .flow-panel {
+    flex: 1;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 28px;
+    padding: 36px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .fp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .fp-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .fp-sub {
+    font-size: 23px;
+    color: var(--ink-muted);
+  }
+  .steps-5 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+  .step {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 32px 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 22px;
+  }
+  .step.dark {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .st-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .st-char {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+  .step.dark .st-char { color: #7DD3FC; }
+  .st-chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .step.dark .st-chip {
+    background: rgba(255, 255, 255, 0.14);
+    color: #BAE6FD;
+  }
+  .st-desc {
+    font-size: 26px;
+    line-height: 1.54;
+    color: var(--ink-muted);
+  }
+  .step.dark .st-desc { color: #E2E8F0; }
+  .st-out {
+    margin-top: auto;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-deep);
+  }
+  .step.dark .st-out {
+    background: rgba(255, 255, 255, 0.1);
+    color: #5EEAD4;
+  }
+  .fp-foot {
+    padding: 18px 26px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">03 鲸吞法与素材库</span>
+      <h1 class="head-title">AI 鲸吞法：先看全局，再批量精读</h1>
+    </div>
+    <div class="head-meta">源自《科研论》</div>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi cobalt">
+      <div class="k-val">精读笔记</div>
+      <div class="k-lbl">paper-read 解读</div>
+      <div class="k-sub">全文机制与短评</div>
+    </div>
+    <div class="kpi">
+      <div class="k-val">结构素材</div>
+      <div class="k-lbl">jingtun 批量落盘</div>
+      <div class="k-sub">锚点追加不串改</div>
+    </div>
+    <div class="kpi">
+      <div class="k-val">矢量架构</div>
+      <div class="k-lbl">Draw.io 原稿</div>
+      <div class="k-sub">全元素可单独编辑</div>
+    </div>
+    <div class="kpi">
+      <div class="k-val">结果图表</div>
+      <div class="k-lbl">主表与消融截图</div>
+      <div class="k-sub">按需重切不占库</div>
+    </div>
+    <div class="kpi">
+      <div class="k-val">回核原句</div>
+      <div class="k-lbl">PDF 页码核验</div>
+      <div class="k-sub">带出处嵌入写稿</div>
+    </div>
+  </div>
+
+  <section class="flow-panel">
+    <div class="fp-head">
+      <h2 class="fp-title">把《科研论》鲸吞法拆成五个自动化步骤</h2>
+      <span class="fp-sub">先建立方向全貌，再决定哪几篇值得逐字精读</span>
+    </div>
+
+    <div class="steps-5">
+      <div class="step">
+        <div class="st-head"><span class="st-char">搜</span><span class="st-chip">检索池</span></div>
+        <p class="st-desc">放宽检索词先求不漏篇，按主题批量收进文献池。</p>
+        <div class="st-out">宁多勿漏</div>
+      </div>
+      <div class="step">
+        <div class="st-head"><span class="st-char">聚</span><span class="st-chip">Zotero</span></div>
+        <p class="st-desc">连摘要入库去重，用 zot CLI 拿到每篇的 8 位 Key。</p>
+        <div class="st-out">Key 唯一去重</div>
+      </div>
+      <div class="step">
+        <div class="st-head"><span class="st-char">分</span><span class="st-chip">综述架子</span></div>
+        <p class="st-desc">按研究目的粗分组，先搭出综述主线。</p>
+        <div class="st-out">先建全景</div>
+      </div>
+      <div class="step dark">
+        <div class="st-head"><span class="st-char">合·图</span><span class="st-chip">Draw.io</span></div>
+        <p class="st-desc">做实验前先建图库，复刻架构图并摘出主结果表和消融图。</p>
+        <div class="st-out">矢量图 + 结果表</div>
+      </div>
+      <div class="step dark">
+        <div class="st-head"><span class="st-char">合·文</span><span class="st-chip">Dataview</span></div>
+        <p class="st-desc">按用途摘英文原句，回核 PDF 页码，按标签收进素材库。</p>
+        <div class="st-out">带页码原句</div>
+      </div>
+    </div>
+    <div class="fp-foot">思路很简单：先批量过一遍建立方向全貌，再挑最核心的一批论文逐字精读。</div>
+  </section>
+</div>
+</body>
+</html>

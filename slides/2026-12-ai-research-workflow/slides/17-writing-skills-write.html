@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>17 · 写论文和画图：四个固定 Skill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .grid-4 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 24px;
+    min-height: 0;
+  }
+  .sk-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 34px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .sk-card.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .sk-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .sk-name {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .sk-card.cobalt .sk-name { color: #FFFFFF; }
+  .sk-ver {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+  .sk-card.cobalt .sk-ver {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+  }
+  .sk-role {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .sk-desc {
+    flex: 1;
+    font-size: 25px;
+    line-height: 1.52;
+    color: var(--ink-muted);
+  }
+  .sk-card.cobalt .sk-desc { color: #EAF1FB; }
+  .sk-rule {
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sk-card.cobalt .sk-rule {
+    background: rgba(15, 23, 42, 0.26);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+  .sr-k {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--teal-deep);
+  }
+  .sk-card.cobalt .sr-k { color: #5EEAD4; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">04 写作与审稿</span>
+      <h1 class="head-title">写论文和画图：四个固定 Skill</h1>
+    </div>
+    <div class="head-meta">论文仓库 .agents/skills/</div>
+  </header>
+
+  <div class="grid-4">
+    <section class="sk-card cobalt">
+      <div class="sk-head">
+        <span class="sk-name">latex-paper-en</span>
+        <span class="sk-ver">排版适配</span>
+      </div>
+      <h2 class="sk-role">LaTeX 写稿、排错与换投适配</h2>
+      <p class="sk-desc">处理编译报错、检查期刊格式和 Bib，负责重写段落、调三线表与伪代码、去掉明显 AI 腔。</p>
+      <div class="sk-rule"><span class="sr-k">底线</span><span>不碰公式、\label 和 Citekey</span></div>
+    </section>
+
+    <section class="sk-card">
+      <div class="sk-head">
+        <span class="sk-name">paper-writing-studio</span>
+        <span class="sk-ver">期刊润色</span>
+      </div>
+      <h2 class="sk-role">按期刊风格润色和中译英</h2>
+      <p class="sk-desc">分别加载 Nature、IEEE 或 Elsevier 的表达规则。目标期刊没定时直接说不确定，不乱猜风格。</p>
+      <div class="sk-rule"><span class="sr-k">底线</span><span>\cite{}、\ref{} 和实验数值零改动</span></div>
+    </section>
+
+    <section class="sk-card">
+      <div class="sk-head">
+        <span class="sk-name">bib-search-citation</span>
+        <span class="sk-ver">本地引文</span>
+      </div>
+      <h2 class="sk-role">查本地 .bib 并直接生成引文</h2>
+      <p class="sk-desc">直接搜 Zotero 导出的本地 BibTeX，按主题、年份、DOI 和代码可用性筛选，输出 LaTeX 或 Typst 引用。</p>
+      <div class="sk-rule"><span class="sr-k">底线</span><span>只引本地库里真有的文献</span></div>
+    </section>
+
+    <section class="sk-card">
+      <div class="sk-head">
+        <span class="sk-name">drawio-academic-skills</span>
+        <span class="sk-ver">矢量绘图</span>
+      </div>
+      <h2 class="sk-role">YAML 驱动的出版级学术绘图</h2>
+      <p class="sk-desc">先定结构 YAML 再离线生成 Draw.io 架构图，统一期刊配色、公式和字号，默认产出 .drawio 和 300 dpi PNG。</p>
+      <div class="sk-rule"><span class="sr-k">底线</span><span>离线可复现，不依赖外部 MCP</span></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

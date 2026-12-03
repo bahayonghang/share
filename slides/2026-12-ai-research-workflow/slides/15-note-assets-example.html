@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>15 · 单篇笔记里实际存了哪些素材</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .cards {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-height: 0;
+  }
+  .slice {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 30px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .slice.tall {
+    flex: 1.35;
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .slice.mid { flex: 1; }
+  .slice.top { flex: 0.85; }
+  .sl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .sl-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .sl-num {
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .slice.tall .sl-num { background: var(--teal); }
+  .sl-code {
+    padding: 14px 22px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--primary-deep);
+  }
+  .slice.tall .sl-code {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #5EEAD4;
+  }
+  .quote-box {
+    padding: 18px 24px;
+    border-left: 5px solid #60A5FA;
+    background: rgba(59, 130, 246, 0.14);
+    border-radius: 0 14px 14px 0;
+    font-size: 25px;
+    line-height: 1.5;
+    color: #F8FAFC;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .block-id {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.7);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: #93C5FD;
+    white-space: nowrap;
+  }
+  .sl-desc {
+    font-size: 25px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+  }
+  .slice.tall .sl-desc { color: #CBD5E1; }
+  .sl-desc code {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #93C5FD;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">03 鲸吞法与素材库</span>
+      <h1 class="head-title">单篇笔记里实际存了哪些素材</h1>
+    </div>
+    <div class="head-meta">样本：Autoformer / S2JEUURR</div>
+  </header>
+
+  <div class="cards">
+    <section class="slice top">
+      <div class="sl-head">
+        <h2 class="sl-title"><span class="sl-num">01</span>方向和综述字段</h2>
+        <span class="tag-blue">供跨文献筛选</span>
+      </div>
+      <div class="sl-code">素材方向:: #方向/Transformers &nbsp;|&nbsp; 所属综述:: [[动态与时序深度模型]]</div>
+    </section>
+
+    <section class="slice mid">
+      <div class="sl-head">
+        <h2 class="sl-title"><span class="sl-num">02</span>架构图与结果图条目（合·图）</h2>
+        <span class="tag-teal">原图 + Draw.io + 画法点评</span>
+      </div>
+      <div class="sl-code">[图号:: Fig. 1] [页:: 4] #素材图/架构 #素材图/重画</div>
+      <p class="sl-desc">同目录放原图、Draw.io 矢量复刻和多条画法点评，再单独切出主结果表与消融图留作实验对比参考。</p>
+    </section>
+
+    <section class="slice tall">
+      <div class="sl-head">
+        <h2 class="sl-title"><span class="sl-num">03</span>带页码回核的英文原句（合·文）</h2>
+        <span class="tag-blue">lit_assets.py pages 核对页码</span>
+      </div>
+      <div class="sl-code">[页:: 1] [用途:: 方法·核心思想] #语料/方法 #语料/可引用</div>
+      <div class="quote-box">
+        <span>“We break with the pre-processing convention of series decomposition and renovate it as a basic inner block of deep models.”</span>
+        <span class="block-id">^jtq-S2JEUURR-04</span>
+      </div>
+      <p class="sl-desc">写稿时直接嵌入 <code>![[笔记名#^jtq-S2JEUURR-04]]</code>，原句出处和页码都能直接追回 PDF。</p>
+    </section>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>22 · 什么是 Agent Harness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .lead-card {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 26px;
+    padding: 42px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+  .lead-copy {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.48;
+  }
+  .lead-copy strong {
+    color: #60A5FA;
+    font-weight: 900;
+  }
+  .lead-ref {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: #93C5FD;
+    white-space: nowrap;
+  }
+
+  .pillars {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    min-height: 0;
+  }
+  .pillar {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 42px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+  .pillar.cobalt {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .p-en {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.04em;
+  }
+  .pillar.cobalt .p-en { color: #BFDBFE; }
+  .p-zh {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-top: 8px;
+  }
+  .p-desc {
+    font-size: 27px;
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+  .pillar.cobalt .p-desc { color: #EAF1FB; }
+  .p-ex {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pillar.cobalt .p-ex {
+    background: rgba(15, 23, 42, 0.25);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+
+  .foot-strip {
+    background: var(--teal-soft);
+    border: 1.5px solid #99F6E4;
+    border-radius: 22px;
+    padding: 28px 38px;
+    font-size: 27px;
+    font-weight: 700;
+    color: #134E4A;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-head">
+    <div class="head-left">
+      <span class="head-badge">05 论文仓库与 Harness</span>
+      <h1 class="head-title">什么是 Agent Harness</h1>
+    </div>
+    <div class="head-meta">arXiv:2605.23950</div>
+  </header>
+
+  <section class="lead-card">
+    <div class="lead-copy">模型只负责推理，把模型接进真实仓库干活的那层软件就是 <strong>Harness</strong>，主要管四件事：</div>
+    <span class="lead-ref">Policy &lt;-&gt; Task</span>
+  </section>
+
+  <div class="pillars">
+    <section class="pillar">
+      <div>
+        <div class="p-en">LOOP</div>
+        <h2 class="p-zh">执行循环</h2>
+      </div>
+      <p class="p-desc">决定模型什么时候继续调工具、报错要不要重试、跑到什么条件算完成。</p>
+      <div class="p-ex">长任务不断档</div>
+    </section>
+
+    <section class="pillar cobalt">
+      <div>
+        <div class="p-en">CONTEXT</div>
+        <h2 class="p-zh">上下文组装</h2>
+      </div>
+      <p class="p-desc">按当前任务挑选规则、文件和历史记录喂给模型，不把无关内容全塞进去。</p>
+      <div class="p-ex">读写 AGENTS.md 与 Spec</div>
+    </section>
+
+    <section class="pillar">
+      <div>
+        <div class="p-en">TOOLS</div>
+        <h2 class="p-zh">工具接口</h2>
+      </div>
+      <p class="p-desc">把终端命令、文件编辑、代码检索、浏览器和 MCP 暴露成可调用的动作。</p>
+      <div class="p-ex">直接改代码和编译</div>
+    </section>
+
+    <section class="pillar">
+      <div>
+        <div class="p-en">SANDBOX</div>
+        <h2 class="p-zh">权限与隔离</h2>
+      </div>
+      <p class="p-desc">划清命令权限，配合 Git Worktree 隔开并行改动，防止误删和互相覆盖。</p>
+      <div class="p-ex">改动随时可回滚</div>
+    </section>
+  </div>
+
+  <footer class="foot-strip">
+    同一个模型套不同 Harness，实际干活差距很大。所以我按任务混用三家工具，但把规则全放在本地仓库里。
+  </footer>
+</div>
+</body>
+</html>
