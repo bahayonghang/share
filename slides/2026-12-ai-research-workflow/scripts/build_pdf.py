@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import os
+import queue
 import shutil
 import subprocess
 import sys
@@ -79,31 +80,49 @@ def merge_pdfs(page_pdfs: list[Path], out_pdf: Path) -> int:
         ) from exc
 
 
+def _make_profile_pool(tmp_dir: Path, workers: int) -> queue.Queue[Path]:
+    """Create a bounded pool of isolated Chromium user-data-dir paths."""
+    pool: queue.Queue[Path] = queue.Queue()
+    for idx in range(max(1, workers)):
+        profile_dir = tmp_dir / f"profile-{idx}"
+        profile_dir.mkdir(parents=True, exist_ok=True)
+        pool.put(profile_dir)
+    return pool
+
+
 def build_pdf(out_rel: str, workers: int) -> None:
     browser = find_browser()
     slides = list_slides()
     out_pdf = (ROOT / out_rel).resolve()
 
-    with tempfile.TemporaryDirectory(prefix="deck-pdf-") as tmp:
+    with tempfile.TemporaryDirectory(
+        prefix="deck-pdf-", ignore_cleanup_errors=True
+    ) as tmp:
         tmp_dir = Path(tmp)
+        profile_pool = _make_profile_pool(tmp_dir, workers)
 
         def render_one(slide: Path) -> Path:
             dest = tmp_dir / f"{slide.stem}.pdf"
-            cmd = [
-                browser,
-                "--headless=new",
-                "--disable-gpu",
-                "--no-pdf-header-footer",
-                "--virtual-time-budget=6000",
-                f"--print-to-pdf={dest}",
-                slide.resolve().as_uri(),
-            ]
-            subprocess.run(
-                cmd,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                check=True,
-            )
+            profile_dir = profile_pool.get()
+            try:
+                cmd = [
+                    browser,
+                    "--headless=new",
+                    "--disable-gpu",
+                    f"--user-data-dir={profile_dir}",
+                    "--no-pdf-header-footer",
+                    f"--print-to-pdf={dest}",
+                    slide.resolve().as_uri(),
+                ]
+                subprocess.run(
+                    cmd,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                    check=True,
+                )
+            finally:
+                profile_pool.put(profile_dir)
             return dest
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -128,28 +147,36 @@ def build_thumbs(workers: int) -> None:
     thumbs_dir = ROOT / "thumbs"
     thumbs_dir.mkdir(parents=True, exist_ok=True)
 
-    with tempfile.TemporaryDirectory(prefix="deck-thumbs-") as tmp:
+    with tempfile.TemporaryDirectory(
+        prefix="deck-thumbs-", ignore_cleanup_errors=True
+    ) as tmp:
         tmp_dir = Path(tmp)
+        profile_pool = _make_profile_pool(tmp_dir, workers)
 
         def render_thumb(slide: Path) -> Path:
             png_path = tmp_dir / f"{slide.stem}.png"
-            cmd = [
-                browser,
-                "--headless=new",
-                "--disable-gpu",
-                "--hide-scrollbars",
-                "--force-device-scale-factor=1",
-                "--window-size=1920,1080",
-                "--virtual-time-budget=6000",
-                f"--screenshot={png_path}",
-                slide.resolve().as_uri(),
-            ]
-            subprocess.run(
-                cmd,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                check=True,
-            )
+            profile_dir = profile_pool.get()
+            try:
+                cmd = [
+                    browser,
+                    "--headless=new",
+                    "--disable-gpu",
+                    f"--user-data-dir={profile_dir}",
+                    "--hide-scrollbars",
+                    "--force-device-scale-factor=1",
+                    "--window-size=1920,1080",
+                    f"--screenshot={png_path}",
+                    slide.resolve().as_uri(),
+                ]
+                subprocess.run(
+                    cmd,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                    check=True,
+                )
+            finally:
+                profile_pool.put(profile_dir)
             jpg_path = thumbs_dir / f"{slide.stem}.jpg"
             with Image.open(png_path) as im:
                 im.convert("RGB").resize((1600, 900), Image.Resampling.LANCZOS).save(
