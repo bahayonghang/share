@@ -8,185 +8,811 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/tokens.css">
 <style>
-  .cards-3 {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    min-height: 0;
+  html, body {
+    background: #F7F8FB;
+    color: #0F172A;
   }
-  .sc-card {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 28px;
-    padding: 42px 38px;
+
+  .slide {
+    width: 1920px;
+    height: 1080px;
+    padding: 42px 64px 40px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
+    gap: 0;
+    position: relative;
+    background: #F7F8FB;
   }
-  .sc-card.cobalt {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
+
+  svg {
+    display: block;
   }
-  .sc-top {
+
+  /* Zone 1 · Split Header (96px + 22px bottom margin) */
+  .vf-head {
+    height: 96px;
+    margin-bottom: 22px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
+    gap: 32px;
+    flex-shrink: 0;
   }
-  .sc-num {
+
+  .vf-head-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-inline-size: 0;
+  }
+
+  .vf-eyebrow {
     font-family: var(--font-display);
-    font-size: 62px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #D95D39;
+    line-height: 1.2;
+  }
+
+  .vf-title {
+    font-family: var(--font-display);
+    font-size: 46px;
     font-weight: 900;
-    line-height: 1;
-    color: var(--primary);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #0F172A;
+    margin-top: 8px;
+  }
+
+  .vf-head-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    text-align: right;
+    padding-bottom: 4px;
+    flex-shrink: 0;
+  }
+
+  .vf-lead {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #1E293B;
+  }
+
+  .vf-sublead {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #64748B;
+    margin-top: 6px;
+  }
+
+  /* Zone 2 · Main 3-Column Flow Diagram (1792px x 556px) */
+  .diagram-stage {
+    position: relative;
+    width: 1792px;
+    height: 556px;
+    display: grid;
+    grid-template-columns: 400px 104px 784px 104px 400px;
+    flex-shrink: 0;
+  }
+
+  .wires-svg {
+    position: absolute;
+    inset: 0;
+    width: 1792px;
+    height: 556px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 0;
+    position: relative;
+    z-index: 3;
+  }
+
+  .side-col.left {
+    grid-column: 1;
+  }
+
+  .side-col.right {
+    grid-column: 5;
+  }
+
+  .col-head {
+    height: 32px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .col-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #EAEFF6;
+    border: 1px solid #DCE4F0;
+    color: #475569;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     font-variant-numeric: tabular-nums;
   }
-  .sc-card.cobalt .sc-num { color: rgba(255, 255, 255, 0.72); }
-  .sc-chip {
-    padding: 8px 16px;
-    border-radius: 999px;
+
+  .col-label {
+    font-size: 17px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.01em;
+  }
+
+  .side-stack {
+    display: grid;
+    grid-template-rows: repeat(3, 156px);
+    gap: 21px;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .io-card {
     background: #FFFFFF;
-    border: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--primary);
-  }
-  .sc-card.cobalt .sc-chip {
-    background: rgba(15, 23, 42, 0.25);
-    border-color: rgba(255, 255, 255, 0.24);
-    color: #FFFFFF;
-  }
-  .sc-body {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .sc-title {
-    font-size: 35px;
-    font-weight: 900;
-    line-height: 1.25;
-  }
-  .sc-desc {
-    font-size: 26px;
-    line-height: 1.54;
-    min-height: 122px;
-    color: var(--ink-muted);
-  }
-  .sc-card.cobalt .sc-desc { color: #EAF1FB; }
-  .sc-quote {
-    flex: 1;
+    border: 1.5px solid #E5EBF4;
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 10px;
-    padding: 24px 26px;
-    border-radius: 20px;
-    background: #FFFFFF;
-    border: 1.5px solid var(--border);
+    min-inline-size: 0;
+    min-block-size: 0;
   }
-  .sc-card.cobalt .sc-quote {
-    background: rgba(15, 23, 42, 0.24);
-    border-color: rgba(255, 255, 255, 0.22);
+
+  .io-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-inline-size: 0;
   }
-  .sq-k {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--primary);
-  }
-  .sc-card.cobalt .sq-k { color: #93C5FD; }
-  .sq-v {
-    font-size: 24px;
-    line-height: 1.5;
-    color: var(--ink);
-  }
-  .sc-card.cobalt .sq-v { color: #FFFFFF; }
-  .sc-flow {
-    padding: 20px 24px;
-    border-radius: 18px;
-    background: var(--navy);
-    color: #5EEAD4;
-    font-family: var(--font-mono);
+
+  .io-title {
     font-size: 20px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #0F172A;
+    white-space: nowrap;
+  }
+
+  .io-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
-  .sc-card.cobalt .sc-flow {
-    background: rgba(15, 23, 42, 0.38);
-    color: #FFFFFF;
+
+  .io-pill.coral {
+    background: #FFF4EE;
+    color: #C9522B;
+    border: 1px solid #F7D7C5;
   }
-  .foot-tip {
-    background: var(--navy);
-    color: #FFFFFF;
+
+  .io-pill.rose {
+    background: #FDF2F8;
+    color: #BE185D;
+    border: 1px solid #FBCFE8;
+  }
+
+  .io-pill.violet {
+    background: #F5F3FF;
+    color: #6D28D9;
+    border: 1px solid #DDD6FE;
+  }
+
+  .io-pill.out {
+    background: #F5F3FF;
+    color: #7C3AED;
+    border: 1px solid #E4DCFE;
+    font-family: var(--font-body);
+    font-weight: 800;
+  }
+
+  .io-desc {
+    font-size: 17.5px;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  /* Center Hero Hub (grid-column: 3, 784px x 518px) */
+  .center-wrap {
+    grid-column: 3;
+    margin-top: 38px;
+    height: 518px;
+    position: relative;
+    z-index: 3;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .center-glow {
+    position: absolute;
+    inset: -42px -44px;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 54% 64% at 24% 52%, rgba(251, 146, 60, 0.28), rgba(251, 146, 60, 0.1) 52%, transparent 78%),
+      radial-gradient(ellipse 54% 64% at 76% 52%, rgba(168, 85, 247, 0.28), rgba(168, 85, 247, 0.1) 52%, transparent 78%),
+      radial-gradient(ellipse 46% 42% at 50% 54%, rgba(244, 114, 182, 0.16), transparent 72%);
+  }
+
+  .center-card {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    border-radius: 26px;
+    padding: 28px 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+      linear-gradient(125deg, #F59E6C 0%, #EC7FA9 50%, #A78BFA 100%) border-box;
+    box-shadow:
+      0 22px 54px -16px rgba(147, 51, 234, 0.14),
+      0 18px 44px -16px rgba(249, 115, 22, 0.14),
+      0 4px 14px rgba(15, 23, 42, 0.05);
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .cc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cc-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: #D95D39;
+  }
+
+  .cc-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #F27D52, #D9468F);
+    box-shadow: 0 0 0 4px rgba(236, 127, 169, 0.18);
+    flex-shrink: 0;
+  }
+
+  .cc-badge {
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #FDF1E8;
+    border: 1px solid #F7D8C4;
+    color: #C2532B;
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .cc-head {
+    margin-top: 10px;
+  }
+
+  .cc-title {
+    font-family: var(--font-display);
+    font-size: 31px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: #0F172A;
+  }
+
+  .cc-sub {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #64748B;
+    margin-top: 8px;
+  }
+
+  .steps-row {
+    flex: 1;
+    margin: 22px 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 22px 1fr 22px 1fr;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .step-box {
+    background: #F8FAFC;
+    border: 1px solid #E6ECF5;
+    border-radius: 16px;
+    padding: 22px 19px 22px;
+    height: 196px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 11px;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .step-box.highlight {
+    background: #FFF6F1;
+    border: 1.5px solid #FAD8C5;
+  }
+
+  .step-code {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #E0673C;
+  }
+
+  .step-title {
+    font-size: 20.5px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #0F172A;
+    white-space: nowrap;
+  }
+
+  .step-desc {
+    font-size: 18px;
+    line-height: 1.58;
+    color: #475569;
+  }
+
+  .step-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cc-foot {
+    border-top: 1px solid #EDF1F7;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cc-foot-left {
+    font-size: 16.5px;
+    color: #475569;
+  }
+
+  .cc-foot-left strong {
+    color: #0F172A;
+    font-weight: 800;
+  }
+
+  .cc-foot-right {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #D95D39;
+    white-space: nowrap;
+  }
+
+  /* Zone 3 · Vertical Stem + Pill (68px) */
+  .stem-bridge {
+    height: 68px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stem-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #EC7A52 0%, #E6836B 100%);
+    z-index: 1;
+  }
+
+  .stem-dot {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #EA6D3F;
+    box-shadow: 0 0 0 3px #FDE5D8;
+    z-index: 4;
+  }
+
+  .stem-pill {
+    position: relative;
+    z-index: 2;
+    background: #FFFFFF;
+    border: 1.5px solid #E4EAF3;
+    border-radius: 999px;
+    padding: 7px 24px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #334155;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.045);
+    white-space: nowrap;
+  }
+
+  /* Zone 4 · Bottom Full-Width Strip Card (188px) */
+  .quotes-strip {
+    height: 188px;
+    background: #FFFFFF;
+    border: 1.5px solid #E5EBF4;
     border-radius: 22px;
     padding: 24px 36px;
-    font-size: 26px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 3;
+  }
+
+  .q-col {
+    padding: 4px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-inline-size: 0;
+  }
+
+  .q-col:first-child {
+    padding-left: 4px;
+  }
+
+  .q-col:last-child {
+    padding-right: 4px;
+  }
+
+  .q-col + .q-col {
+    border-left: 1px solid #EDF1F7;
+  }
+
+  .q-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-inline-size: 0;
+  }
+
+  .q-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .q-dot.c1 { background: #EA6D3F; }
+  .q-dot.c2 { background: #D9468F; }
+  .q-dot.c3 { background: #7C3AED; }
+
+  .q-title {
+    font-size: 19.5px;
+    font-weight: 900;
+    color: #0F172A;
+    white-space: nowrap;
+  }
+
+  .q-tag {
+    margin-inline-start: auto;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #F4F6FA;
+    border: 1px solid #E5EBF4;
+    font-family: var(--font-mono);
+    font-size: 13px;
     font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .q-text {
+    font-size: 19px;
+    line-height: 1.56;
+    color: #334155;
+    text-indent: -0.45em;
+    padding-left: 0.45em;
+  }
+
+  /* Zone 5 · Subtle Bottom Editorial Footer (24px top margin + 44px height) */
+  .slide-foot {
+    margin-top: 24px;
+    height: 44px;
+    border-top: 1px solid #E5EBF4;
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+
+  .sf-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16.5px;
+    color: #64748B;
+  }
+
+  .sf-left strong {
+    color: #1E293B;
+    font-weight: 800;
+  }
+
+  .sf-pill {
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F2;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .sf-right {
+    font-size: 16.5px;
+    color: #64748B;
+  }
+
+  .sf-right strong {
+    color: #1E293B;
+    font-weight: 800;
+  }
+
+  @media print {
+    html, body, .slide {
+      background: #F7F8FB !important;
+    }
   }
 </style>
 </head>
 <body>
 <div class="slide">
-  <header class="slide-head">
-    <div class="head-left">
-      <span class="head-badge">01 语音输入</span>
-      <h1 class="head-title">最常动口不动手的三个场景</h1>
+  <header class="vf-head">
+    <div class="vf-head-left">
+      <div class="vf-eyebrow">01 语音输入 · VOICE-FIRST RESEARCH WORKFLOW</div>
+      <h1 class="vf-title">最常动口不动手的三个场景</h1>
+    </div>
+    <div class="vf-head-right">
+      <div class="vf-lead">说完直接发出去，不用先手工整理成书面语</div>
+      <div class="vf-sublead">直接口述背景与要点 · 让 Agent 自己提取结构再核对</div>
     </div>
   </header>
 
-  <div class="cards-3">
-    <section class="sc-card cobalt">
-      <div class="sc-top">
-        <span class="sc-num">01</span>
-        <span class="sc-chip">/grill-me</span>
+  <main class="diagram-stage">
+    <svg class="wires-svg" viewBox="0 0 1792 556" width="1792" height="556" aria-hidden="true">
+      <!-- Left curved Bezier wires: (412, 124/301/478) -> (504, 191/301/411) -->
+      <path d="M 412 124 C 458 124, 458 191, 504 191" fill="none" stroke="#EC7A52" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 412 301 L 504 301" fill="none" stroke="#EC7A52" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 412 478 C 458 478, 458 411, 504 411" fill="none" stroke="#EC7A52" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Left anchor dots -->
+      <circle cx="412" cy="124" r="7" fill="#FDE5D8"/>
+      <circle cx="412" cy="124" r="4" fill="#EA6D3F"/>
+      <circle cx="412" cy="301" r="7" fill="#FDE5D8"/>
+      <circle cx="412" cy="301" r="4" fill="#EA6D3F"/>
+      <circle cx="412" cy="478" r="7" fill="#FDE5D8"/>
+      <circle cx="412" cy="478" r="4" fill="#EA6D3F"/>
+
+      <!-- Right curved Bezier wires: (1288, 191/301/411) -> (1380, 124/301/478) -->
+      <path d="M 1288 191 C 1334 191, 1334 124, 1380 124" fill="none" stroke="#9D5CE6" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 1288 301 L 1380 301" fill="none" stroke="#9D5CE6" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 1288 411 C 1334 411, 1334 478, 1380 478" fill="none" stroke="#9D5CE6" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Right anchor dots -->
+      <circle cx="1380" cy="124" r="7" fill="#EFE4FD"/>
+      <circle cx="1380" cy="124" r="4" fill="#9333EA"/>
+      <circle cx="1380" cy="301" r="7" fill="#EFE4FD"/>
+      <circle cx="1380" cy="301" r="4" fill="#9333EA"/>
+      <circle cx="1380" cy="478" r="7" fill="#EFE4FD"/>
+      <circle cx="1380" cy="478" r="4" fill="#9333EA"/>
+    </svg>
+
+    <section class="side-col left">
+      <div class="col-head">
+        <span class="col-num">1</span>
+        <span class="col-label">开口即输入 · 三个高频场景</span>
       </div>
-      <div class="sc-body">
-        <h2 class="sc-title">口述实验与代码设计</h2>
-        <p class="sc-desc">直接把数据结构、采样频率、时滞和消融变量说出来，顺着 Agent 追问把边界答清。</p>
+      <div class="side-stack">
+        <article class="io-card">
+          <div class="io-top">
+            <h2 class="io-title">口述实验与代码设计</h2>
+            <span class="io-pill coral">/grill-me</span>
+          </div>
+          <p class="io-desc">直接把数据结构、采样频率、时滞和消融变量说出来，顺着 Agent 追问把边界答清。</p>
+        </article>
+
+        <article class="io-card">
+          <div class="io-top">
+            <h2 class="io-title">看着图口述段落主线</h2>
+            <span class="io-pill rose">writing-studio</span>
+          </div>
+          <p class="io-desc">盯着实验图，直接用中文说这一节想证明什么、比基线强在哪，再交写作 Skill 转英文。</p>
+        </article>
+
+        <article class="io-card">
+          <div class="io-top">
+            <h2 class="io-title">边看审稿意见边口述反驳</h2>
+            <span class="io-pill violet">Rebuttal</span>
+          </div>
+          <p class="io-desc">逐条读审稿质疑，顺嘴把技术回应思路和补实验计划说出来，先让 Harness 整理。</p>
+        </article>
       </div>
-      <div class="sc-quote">
-        <span class="sq-k">平时怎么说</span>
-        <p class="sq-v">训练和测试按时间切分，滑窗别碰未来值，消融先拆融合分支和采样对齐两块。</p>
-      </div>
-      <div class="sc-flow">口述需求 -&gt; Spec + TDD 任务单</div>
     </section>
 
-    <section class="sc-card">
-      <div class="sc-top">
-        <span class="sc-num">02</span>
-        <span class="sc-chip">writing-studio</span>
+    <section class="center-wrap">
+      <div class="center-glow" aria-hidden="true"></div>
+      <div class="center-card">
+        <div>
+          <div class="cc-top">
+            <span class="cc-kicker"><span class="cc-dot"></span>02 · AGENT 协作承接</span>
+            <span class="cc-badge">说完直接发 · 免手写整理</span>
+          </div>
+          <div class="cc-head">
+            <h2 class="cc-title">直接开口说，让 Agent 提取结构再核对</h2>
+            <p class="cc-sub">不用先手工整理成书面语 · 顺着追问、写作 Skill 与 Harness 落成初稿</p>
+          </div>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-box">
+            <span class="step-code">STEP 01</span>
+            <h3 class="step-title">口语原话直接发</h3>
+            <p class="step-desc">把数据结构、图表主线或审稿思路说出来，不用先整理书面语。</p>
+          </div>
+
+          <div class="step-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M5 2.5L9.5 7L5 11.5" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="step-box highlight">
+            <span class="step-code">STEP 02</span>
+            <h3 class="step-title">按场景走对应流</h3>
+            <p class="step-desc">/grill-me 追问边界，writing-studio 转英文，Harness 整初稿。</p>
+          </div>
+
+          <div class="step-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M5 2.5L9.5 7L5 11.5" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="step-box">
+            <span class="step-code">STEP 03</span>
+            <h3 class="step-title">提取结构再核对</h3>
+            <p class="step-desc">拿到任务单、英文段或回复初稿后，逐项核对原表数值与边界。</p>
+          </div>
+        </div>
+
+        <div class="cc-foot">
+          <div class="cc-foot-left"><strong>核心习惯：</strong>口述喂足上下文 · 不手工整书面语 · 先出结构再核对</div>
+          <div class="cc-foot-right">原表数值与结论由人把关</div>
+        </div>
       </div>
-      <div class="sc-body">
-        <h2 class="sc-title">看着图口述段落主线</h2>
-        <p class="sc-desc">盯着实验图，直接用中文说这一节想证明什么、比基线强在哪，再交给写作 Skill 转成英文。</p>
-      </div>
-      <div class="sc-quote">
-        <span class="sq-k">平时怎么说</span>
-        <p class="sq-v">这张表重点看低频变量误差下降最明显，把原因扣回多速率对齐，数字全部按原表不动。</p>
-      </div>
-      <div class="sc-flow">中文主线 -&gt; IEEE / Elsevier 英文段</div>
     </section>
 
-    <section class="sc-card">
-      <div class="sc-top">
-        <span class="sc-num">03</span>
-        <span class="sc-chip">Rebuttal</span>
+    <section class="side-col right">
+      <div class="col-head">
+        <span class="col-num">3</span>
+        <span class="col-label">直接拿来用 · 结构化初稿</span>
       </div>
-      <div class="sc-body">
-        <h2 class="sc-title">边看审稿意见边口述反驳</h2>
-        <p class="sc-desc">逐条读审稿质疑，顺嘴把技术回应思路和补实验计划说出来，先让 Harness 整理出回复初稿。</p>
+      <div class="side-stack">
+        <article class="io-card">
+          <div class="io-top">
+            <h2 class="io-title">Spec + TDD 任务单</h2>
+            <span class="io-pill out">口述需求</span>
+          </div>
+          <p class="io-desc">从口述要求收口出时间切分、防泄漏滑窗与消融清单，直接进入编码测试。</p>
+        </article>
+
+        <article class="io-card">
+          <div class="io-top">
+            <h2 class="io-title">IEEE / Elsevier 英文段</h2>
+            <span class="io-pill out">中文主线</span>
+          </div>
+          <p class="io-desc">保留中文口述里的分析重点与基线优势，转成规范英文，原表数字保持不动。</p>
+        </article>
+
+        <article class="io-card">
+          <div class="io-top">
+            <h2 class="io-title">Point-by-Point 初稿</h2>
+            <span class="io-pill out">口述要点</span>
+          </div>
+          <p class="io-desc">将口头回应思路与补实验对照表按审稿人编号归整，产出可直接修改初稿。</p>
+        </article>
       </div>
-      <div class="sc-quote">
-        <span class="sq-k">平时怎么说</span>
-        <p class="sq-v">审稿人 2 怀疑推理开销，我们补一组单步耗时和显存对照表，再说明实际采样周期足够用。</p>
-      </div>
-      <div class="sc-flow">口述要点 -&gt; Point-by-Point 初稿</div>
     </section>
+  </main>
+
+  <div class="stem-bridge">
+    <div class="stem-line" aria-hidden="true"></div>
+    <span class="stem-pill">平时怎么说 · 三个场景的真实口述原话</span>
+    <span class="stem-dot" aria-hidden="true"></span>
   </div>
 
-  <footer class="foot-tip">说完直接发出去，不用先手工整理成书面语，让 Agent 自己提取结构再核对。</footer>
+  <section class="quotes-strip">
+    <div class="q-col">
+      <div class="q-head">
+        <span class="q-dot c1"></span>
+        <h3 class="q-title">01 实验与代码设计</h3>
+        <span class="q-tag">/grill-me</span>
+      </div>
+      <p class="q-text">“训练和测试按时间切分，滑窗别碰未来值，消融先拆融合分支和采样对齐两块。”</p>
+    </div>
+
+    <div class="q-col">
+      <div class="q-head">
+        <span class="q-dot c2"></span>
+        <h3 class="q-title">02 看图口述段落主线</h3>
+        <span class="q-tag">writing-studio</span>
+      </div>
+      <p class="q-text">“这张表重点看低频变量误差下降最明显，把原因扣回多速率对齐，数字全部按原表不动。”</p>
+    </div>
+
+    <div class="q-col">
+      <div class="q-head">
+        <span class="q-dot c3"></span>
+        <h3 class="q-title">03 审稿意见口述反驳</h3>
+        <span class="q-tag">Rebuttal</span>
+      </div>
+      <p class="q-text">“审稿人 2 怀疑推理开销，我们补一组单步耗时和显存对照表，再说明实际采样周期足够用。”</p>
+    </div>
+  </section>
+
+  <footer class="slide-foot">
+    <div class="sf-left">
+      <span><strong>01 语音输入</strong> · 真实科研口述工作流</span>
+      <span class="sf-pill">动口不动手 · 先结构后核对</span>
+    </div>
+    <div class="sf-right">三类高频交付：<strong>Spec + TDD 任务单 · 学术英文段 · Point-by-Point 初稿</strong></div>
+  </footer>
 </div>
 </body>
 </html>

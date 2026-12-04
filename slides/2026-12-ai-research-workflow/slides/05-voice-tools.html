@@ -19,11 +19,11 @@
     background: #FFFFFF;
     border: 1.5px solid var(--border-strong);
     border-radius: 28px;
-    padding: 38px 40px;
+    padding: 34px 40px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 24px;
+    gap: 22px;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
   }
   .ime-card.doubao {
@@ -67,7 +67,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 24px 28px;
+    padding: 22px 28px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -82,21 +82,102 @@
     background: var(--navy);
     color: #FFFFFF;
     border-radius: 22px;
-    padding: 24px 36px;
-    display: flex;
-    justify-content: space-between;
+    padding: 22px 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
     align-items: center;
-    gap: 24px;
   }
-  .rb-text { font-size: 26px; font-weight: 700; }
+  .rb-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .rb-main {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #FFFFFF;
+  }
+  .rb-sub {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #CBD5E1;
+  }
+  .rb-right {
+    padding-left: 32px;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+  }
+  .rb-right-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .rb-eyebrow {
+    font-size: 17px;
+    font-weight: 700;
+    color: #94A3B8;
+    letter-spacing: 0.02em;
+  }
   .rb-tag {
-    padding: 8px 18px;
+    padding: 5px 15px;
     border-radius: 999px;
-    background: rgba(94, 234, 212, 0.2);
+    background: rgba(94, 234, 212, 0.16);
+    border: 1px solid rgba(94, 234, 212, 0.28);
     color: #5EEAD4;
-    font-size: 19px;
+    font-size: 17px;
     font-weight: 800;
     white-space: nowrap;
+  }
+  .rb-chips {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+  .rb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 19px;
+    color: #F8FAFC;
+    white-space: nowrap;
+  }
+  .rb-chip strong {
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .rb-chip-sub {
+    font-size: 16px;
+    font-weight: 500;
+    color: #94A3B8;
+    padding-left: 9px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .rb-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .rb-dot.blue { background: #60A5FA; }
+  .rb-dot.teal { background: #5EEAD4; }
+  .rb-chip.more {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(148, 163, 184, 0.42);
+    color: #CBD5E1;
+    font-weight: 600;
   }
 </style>
 </head>
@@ -168,8 +249,21 @@
   </div>
 
   <footer class="rule-bar">
-    <span class="rb-text">两款语音识别准确率都很高，不用刻意配合或来回切换——按个人习惯任选一款用就行。</span>
-    <span class="rb-tag">二选一 · 按习惯</span>
+    <div class="rb-left">
+      <div class="rb-main">不拘泥于任一语音输入工具，只要符合习惯都能用</div>
+      <div class="rb-sub">豆包与微信只是常用示例，识别准、用着顺手就行，不用刻意配合或来回切换。</div>
+    </div>
+    <div class="rb-right">
+      <div class="rb-right-head">
+        <span class="rb-eyebrow">更多可选工具</span>
+        <span class="rb-tag">不限工具 · 按习惯</span>
+      </div>
+      <div class="rb-chips">
+        <span class="rb-chip"><span class="rb-dot blue"></span><strong>Typeless</strong><span class="rb-chip-sub">AI 润色</span></span>
+        <span class="rb-chip"><span class="rb-dot teal"></span><strong>网易叭哥说</strong><span class="rb-chip-sub">开口成文</span></span>
+        <span class="rb-chip more">等其他顺手工具</span>
+      </div>
+    </div>
   </footer>
 </div>
 </body>
