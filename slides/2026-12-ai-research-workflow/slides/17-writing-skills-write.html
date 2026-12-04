@@ -13,18 +13,18 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    gap: 24px;
+    gap: 22px;
     min-height: 0;
   }
   .sk-card {
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 26px;
-    padding: 34px 38px;
+    padding: 28px 36px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
+    gap: 14px;
   }
   .sk-card.cobalt {
     background: var(--primary);
@@ -72,7 +72,7 @@
   }
   .sk-card.cobalt .sk-desc { color: #EAF1FB; }
   .sk-rule {
-    padding: 14px 20px;
+    padding: 13px 20px;
     border-radius: 14px;
     background: #FFFFFF;
     border: 1px solid var(--border);
@@ -94,6 +94,63 @@
     color: var(--teal-deep);
   }
   .sk-card.cobalt .sr-k { color: #5EEAD4; }
+  .repo-bar {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 20px 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+  .repo-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+  }
+  .repo-badge {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .repo-label {
+    font-size: 23px;
+    font-weight: 700;
+    color: #E2E8F0;
+    white-space: nowrap;
+  }
+  .repo-link {
+    font-family: var(--font-mono);
+    font-size: 23px;
+    font-weight: 700;
+    color: #5EEAD4;
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(94, 234, 212, 0.45);
+    padding-bottom: 2px;
+    white-space: nowrap;
+  }
+  .repo-link:hover {
+    color: #FFFFFF;
+    border-bottom-color: #FFFFFF;
+  }
+  .repo-tag {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: #93C5FD;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -147,6 +204,15 @@
       <div class="sk-rule"><span class="sr-k">底线</span><span>离线可复现，不依赖外部 MCP</span></div>
     </section>
   </div>
+
+  <footer class="repo-bar">
+    <div class="repo-left">
+      <span class="repo-badge">开源地址</span>
+      <span class="repo-label">写作 Skills 开源仓库</span>
+      <a class="repo-link" href="https://github.com/bahayonghang/academic-writing-skills" target="_blank" rel="noopener noreferrer">https://github.com/bahayonghang/academic-writing-skills</a>
+    </div>
+    <span class="repo-tag">GitHub · 开源自取</span>
+  </footer>
 </div>
 </body>
 </html>
